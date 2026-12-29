@@ -1,0 +1,3251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper Wings Library — مكتبة أجنحة الورق</title>
+
+  <!-- Multi-Script Google Fonts: EN/FR/DE, AR, ZH, HI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#1B3252',
+            amberWing: '#E59A2E',
+            burntOrange: '#D9732B',
+            parchment: '#FAF7F2',
+            cream: '#F3EDE2',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==================== EYE-COMFORT DUAL THEME TOKENS ==================== */
+    :root,
+    [data-theme='light'] {
+      --bg-page: #FAF7F2;
+      --bg-section: #F3EDE2;
+      --bg-card: #FFFDFA;
+      --bg-elevated: #FAF7F2;
+      --border-soft: #E8DFD1;
+      --text-heading: #1B3252;
+      --text-body: #52637A;
+      --text-muted: #6E7E94;
+      --accent-primary: #D9732B;
+      --accent-primary-hover: #BF5F1C;
+      --accent-gold: #E59A2E;
+      --accent-soft-bg: #FDF4E7;
+      --header-bg: rgba(250, 247, 242, 0.93);
+      --shadow-card: 0 10px 30px -12px rgba(27, 50, 82, 0.08), 0 2px 8px -2px rgba(27, 50, 82, 0.04);
+      --shadow-book: 0 16px 32px -12px rgba(27, 50, 82, 0.25), 0 4px 10px -4px rgba(27, 50, 82, 0.12);
+    }
+
+    [data-theme='dark'] {
+      --bg-page: #0E1929;
+      --bg-section: #132136;
+      --bg-card: #162438;
+      --bg-elevated: #111E31;
+      --border-soft: #253852;
+      --text-heading: #F4EFE6;
+      --text-body: #A9B7C9;
+      --text-muted: #8496AE;
+      --accent-primary: #E07E38;
+      --accent-primary-hover: #E59A2E;
+      --accent-gold: #E59A2E;
+      --accent-soft-bg: rgba(229, 154, 46, 0.14);
+      --header-bg: rgba(14, 25, 41, 0.93);
+      --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+      --shadow-book: 0 18px 36px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Multi-Script Typography */
+    .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+
+    html[lang='ar'] body {
+      font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+      line-height: 1.82;
+    }
+    html[lang='ar'] .font-display {
+      font-family: 'Amiri', Georgia, serif;
+      letter-spacing: 0;
+    }
+
+    html[lang='zh'] body {
+      font-family: 'Noto Sans SC', system-ui, sans-serif;
+      line-height: 1.8;
+    }
+    html[lang='zh'] .font-display {
+      font-family: 'Noto Serif SC', serif;
+      letter-spacing: 0.02em;
+    }
+
+    html[lang='hi'] body {
+      font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
+      line-height: 1.82;
+    }
+    html[lang='hi'] .font-display {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      letter-spacing: 0;
+    }
+
+    /* Theme Surface Utilities */
+    .surface-page { background-color: var(--bg-page); }
+    .surface-section { background-color: var(--bg-section); }
+    .surface-card {
+      background-color: var(--bg-card);
+      box-shadow: var(--shadow-card);
+    }
+    .surface-elevated { background-color: var(--bg-elevated); }
+    .surface-accent-soft { background-color: var(--accent-soft-bg); }
+    .border-theme { border-color: var(--border-soft); }
+    .text-heading { color: var(--text-heading); }
+    .text-body { color: var(--text-body); }
+    .text-muted { color: var(--text-muted); }
+    .text-accent { color: var(--accent-primary); }
+    .text-gold { color: var(--accent-gold); }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    .header-glass {
+      background-color: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Editorial 2:3 Book Cover Frame */
+    .book-cover-frame {
+      aspect-ratio: 2 / 3;
+      box-shadow: var(--shadow-book);
+    }
+    .book-spine-overlay {
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.22) 0%,
+        rgba(255, 255, 255, 0.22) 5%,
+        rgba(0, 0, 0, 0.08) 9%,
+        rgba(255, 255, 255, 0) 15%
+      );
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .theme-input {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+      color: var(--text-heading);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-input::placeholder { color: var(--text-muted); }
+    .theme-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(217, 115, 43, 0.16);
+    }
+  </style>
+
+  <!-- EMBEDDED_LAUNCH_DATA_START -->
+  <script id="pwl-embedded-data">
+    window.__PWL_EMBEDDED_DATA__ = null;
+  </script>
+  <!-- EMBEDDED_LAUNCH_DATA_END -->
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-navy">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 header-glass border-b border-theme">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0">
+          <div id="headerLogoContainer" class="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center shrink-0"></div>
+          <div class="leading-tight min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="headerBrandName" class="font-display text-base sm:text-xl font-bold text-heading tracking-wide truncate">PAPER WINGS</span>
+              <span id="headerCountBadge" class="px-2 py-0.5 rounded-full surface-section border border-theme text-[11px] font-bold text-heading shrink-0">0</span>
+            </div>
+            <span id="headerBrandSub" class="block text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase text-accent truncate">LIBRARY</span>
+          </div>
+        </a>
+
+        <!-- Desktop Live Search -->
+        <div class="hidden lg:flex flex-1 max-w-md mx-4">
+          <div class="relative w-full">
+            <svg class="w-4 h-4 text-muted absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+            </svg>
+            <input
+              id="desktopSearchInput"
+              type="search"
+              data-i18n-placeholder="searchPlaceholder"
+              placeholder="Search..."
+              class="w-full ps-10 pe-4 py-2.5 text-sm rounded-xl theme-input"
+            />
+          </div>
+        </div>
+
+        <!-- Right Controls: 6-Language Dropdown, Theme Toggle, Owner Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- 6-Language Dropdown Selector -->
+          <div class="relative" id="langDropdownWrapper">
+            <button
+              id="langDropdownBtn"
+              type="button"
+              onclick="toggleLangDropdown(event)"
+              aria-haspopup="true"
+              aria-expanded="false"
+              class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl surface-card border border-theme text-xs sm:text-sm font-bold text-heading hover:border-burntOrange transition-all"
+            >
+              <svg class="w-4 h-4 text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 014 9 14.5 14.5 0 01-4 9 14.5 14.5 0 01-4-9 14.5 14.5 0 014-9z" />
+              </svg>
+              <span id="currentLangLabel">العربية</span>
+              <svg class="w-3.5 h-3.5 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <div
+              id="langDropdownMenu"
+              class="hidden absolute end-0 mt-2 w-44 rounded-2xl surface-card border border-theme shadow-xl py-1.5 z-50"
+            >
+              <!-- Populated dynamically with 6 languages -->
+            </div>
+          </div>
+
+          <!-- Eye-Comfort Theme Toggle -->
+          <button
+            id="themeToggleBtn"
+            type="button"
+            onclick="toggleTheme()"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl surface-card border border-theme flex items-center justify-center text-heading hover:border-burntOrange transition-all"
+            aria-label="Toggle Theme"
+          >
+            <svg id="themeIconSun" class="w-4 h-4 sm:w-5 sm:h-5 text-gold hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 7.05L5.636 5.636m12.728 0l-1.414 1.414M7.05 16.95l-1.414 1.414M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="themeIconMoon" class="w-4 h-4 sm:w-5 sm:h-5 text-heading" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- Owner Controls (Hidden in Visitor Mode) -->
+          <div id="ownerHeaderControls" class="flex items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onclick="toggleVisitorView(true)"
+              class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl surface-card border border-theme text-xs sm:text-sm font-semibold text-body hover:text-heading hover:border-burntOrange transition-all"
+              data-i18n-title="visitorViewTitle"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span class="hidden md:inline" data-i18n="visitorView">Visitor View</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="openAdminModal('add')"
+              class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl btn-primary text-xs sm:text-sm font-semibold shadow-sm"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+              <span class="hidden sm:inline" data-i18n="manageLibrary">Manage Library</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Live Search -->
+      <div class="pb-3 lg:hidden">
+        <div class="relative w-full">
+          <svg class="w-4 h-4 text-muted absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+          <input
+            id="mobileSearchInput"
+            type="search"
+            data-i18n-placeholder="searchPlaceholder"
+            placeholder="Search..."
+            class="w-full ps-10 pe-4 py-2.5 text-sm rounded-xl theme-input"
+          />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative overflow-hidden border-b border-theme surface-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full surface-card border border-theme text-xs font-semibold text-accent">
+            <span class="w-2 h-2 rounded-full bg-amberWing"></span>
+            <span data-i18n="heroBadge">Official Direct-to-Amazon Bookstore</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.3rem] font-bold text-heading leading-[1.2]" data-i18n="heroTitle">
+            Stories Crafted to Take Flight, Fulfilled Directly by Amazon
+          </h1>
+
+          <p id="heroSubtitleEl" class="text-body text-base sm:text-lg max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
+            Welcome to Paper Wings Library — a calm, curated reading space showcasing official Kindle eBook and Paperback releases available directly on Amazon.
+          </p>
+
+          <!-- Realistic Live Counters -->
+          <div class="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
+            <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl surface-card border border-theme">
+              <span id="heroBookCount" class="font-display text-2xl sm:text-3xl font-bold text-heading leading-none">0</span>
+              <span class="text-xs font-semibold text-muted uppercase tracking-wider" data-i18n="booksPublished">Books Published</span>
+            </div>
+            <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl surface-card border border-theme">
+              <span id="heroCategoryCount" class="font-display text-2xl sm:text-3xl font-bold text-heading leading-none">0</span>
+              <span class="text-xs font-semibold text-muted uppercase tracking-wider" data-i18n="activeShelves">Active Categories</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-medium text-muted px-1">
+              <svg class="w-4 h-4 text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+              <span data-i18n="heroAmazonNote">Direct purchase on Amazon</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Emblem Card -->
+        <div class="hidden lg:flex lg:col-span-4 justify-center">
+          <div class="p-7 rounded-3xl surface-card border border-theme flex flex-col items-center text-center max-w-xs w-full">
+            <div id="heroLogoContainer" class="w-36 h-32 flex items-center justify-center mb-3"></div>
+            <div id="heroBrandTitle" class="font-display text-2xl font-bold text-heading tracking-wider">PAPER WINGS</div>
+            <div id="heroBrandSub" class="text-xs font-bold tracking-[0.28em] uppercase text-accent mt-0.5">LIBRARY</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CATALOG, CATEGORIES & VIEW MODES ==================== -->
+  <main id="catalog" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <!-- Section Header, View Mode Toggle & Sort -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-heading" data-i18n="libraryShelves">Library Shelves</h2>
+        <p id="catalogCountText" class="text-sm text-muted mt-1"></p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- View Mode Toggle: Grid vs Category Shelves -->
+        <div class="inline-flex items-center p-1 rounded-xl surface-card border border-theme">
+          <button
+            id="viewGridBtn"
+            type="button"
+            onclick="setViewMode('grid')"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span data-i18n="viewGrid">Grid</span>
+          </button>
+          <button
+            id="viewShelvesBtn"
+            type="button"
+            onclick="setViewMode('shelves')"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+            <span data-i18n="viewShelves">Category Shelves</span>
+          </button>
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div class="flex items-center gap-2">
+          <label for="sortSelect" class="text-xs font-semibold uppercase tracking-wider text-muted hidden sm:inline" data-i18n="sortBy">Sort by</label>
+          <select id="sortSelect" class="theme-input rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium">
+            <option value="newest" data-i18n="sortNewest">Newest Added</option>
+            <option value="title-asc" data-i18n="sortTitle">Title: A–Z</option>
+            <option value="price-asc" data-i18n="sortPriceLow">Price: Low to High</option>
+            <option value="price-desc" data-i18n="sortPriceHigh">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontally-Scrollable Category Filter Pills with Icons & Live Counts -->
+    <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6"></div>
+
+    <!-- Book Display Container (Renders either Grid View or Category Shelves View) -->
+    <div id="catalogContainer"></div>
+
+    <!-- Serene Empty Bookshelf State (0 Books) -->
+    <div id="emptyShelfState" class="hidden text-center py-14 sm:py-20 px-6 surface-card rounded-3xl border border-theme">
+      <div id="emptyLogoContainer" class="w-28 h-24 mx-auto flex items-center justify-center mb-4"></div>
+      <h3 class="font-display text-2xl sm:text-3xl font-bold text-heading" data-i18n="emptyTitle">0 Books on the Shelves Yet</h3>
+      <p id="emptyDescOwner" class="text-sm sm:text-base text-body mt-2 max-w-md mx-auto" data-i18n="emptyDescOwner">
+        Paper Wings Library is ready for its first official Amazon release.
+      </p>
+      <p id="emptyDescVisitor" class="hidden text-sm sm:text-base text-body mt-2 max-w-md mx-auto" data-i18n="emptyDescVisitor">
+        New releases are arriving soon.
+      </p>
+      <div id="emptyShelfOwnerAction" class="mt-6">
+        <button
+          type="button"
+          onclick="openAdminModal('add')"
+          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl btn-primary text-sm font-semibold shadow-sm"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          </svg>
+          <span data-i18n="addFirstBook">Add Your First Book</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- No Search Match State -->
+    <div id="noSearchMatchState" class="hidden text-center py-14 px-6 surface-card rounded-3xl border border-theme">
+      <h3 class="font-display text-xl font-bold text-heading" data-i18n="noMatchTitle">No matching books found</h3>
+      <p class="text-sm text-muted mt-1" data-i18n="noMatchDesc">Try adjusting your search keywords or switching back to all categories.</p>
+      <button type="button" onclick="resetFilters()" class="mt-5 px-5 py-2.5 rounded-xl btn-primary text-sm font-semibold" data-i18n="clearFilters">
+        Clear Search &amp; Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-theme surface-section mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted">
+      <div class="flex items-center gap-3">
+        <div id="footerLogoContainer" class="w-9 h-9 flex items-center justify-center shrink-0"></div>
+        <p class="font-medium text-body" data-i18n="footerNote">Paper Wings Library — All books are fulfilled directly through Amazon.</p>
+      </div>
+
+      <!-- Social Links + Discreet Owner Unlock -->
+      <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
+        <div id="footerSocialLinks" class="flex flex-wrap items-center gap-3"></div>
+        <div id="footerOwnerLink">
+          <button type="button" onclick="openAdminModal('add')" class="text-heading hover:text-accent transition-colors" data-i18n="manageLibrary">
+            Manage Library
+          </button>
+        </div>
+        <!-- Discreet Lock Icon to unlock Owner Mode when launched in Visitor Mode -->
+        <button
+          id="footerUnlockBtn"
+          type="button"
+          onclick="toggleVisitorView(false)"
+          class="hidden p-1.5 rounded-lg text-muted hover:text-accent transition-colors"
+          title="Owner Mode"
+          aria-label="Unlock Owner Mode"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING VISITOR PREVIEW EXIT PILL ==================== -->
+  <div id="visitorPreviewBar" class="fixed bottom-5 end-5 z-50 hidden">
+    <button
+      type="button"
+      onclick="toggleVisitorView(false)"
+      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-navy text-white text-xs font-semibold shadow-xl border border-white/20 hover:bg-burntOrange transition-all"
+    >
+      <span class="w-2 h-2 rounded-full bg-amberWing"></span>
+      <span data-i18n="exitVisitorMode">Visitor Preview Mode • Exit</span>
+    </button>
+  </div>
+
+  <!-- ==================== BOOK DETAIL MODAL ==================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+    <div class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm" onclick="closeDetailModal()"></div>
+    <div class="fixed inset-0 overflow-y-auto p-3 sm:p-6 flex items-end sm:items-center justify-center">
+      <div class="relative w-full max-w-3xl surface-card rounded-3xl border border-theme overflow-hidden my-auto">
+        <button
+          type="button"
+          onclick="closeDetailModal()"
+          class="absolute top-4 end-4 z-10 w-10 h-10 rounded-full surface-elevated border border-theme flex items-center justify-center text-body hover:text-heading transition-colors shadow-sm"
+          aria-label="Close"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <div id="detailModalContent" class="grid grid-cols-1 md:grid-cols-12"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MANAGE LIBRARY MODAL (4 TABS) ==================== -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+    <div class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm" onclick="closeAdminModal()"></div>
+    <div class="fixed inset-0 overflow-y-auto p-2 sm:p-5 flex items-center justify-center">
+      <div class="relative w-full max-w-5xl surface-page rounded-3xl border border-theme overflow-hidden my-auto max-h-[94vh] flex flex-col shadow-2xl">
+        <!-- Modal Header -->
+        <div class="px-5 sm:px-6 py-4 surface-card border-b border-theme flex items-center justify-between gap-3">
+          <div>
+            <h2 id="adminHeaderTitle" class="font-display text-xl sm:text-2xl font-bold text-heading">Manage Library (0)</h2>
+            <p class="text-xs text-muted" data-i18n="adminSub">Add books, organize categories, customize branding, and download your launch-ready website.</p>
+          </div>
+          <button
+            type="button"
+            onclick="closeAdminModal()"
+            class="w-10 h-10 rounded-xl surface-section hover:opacity-80 flex items-center justify-center text-heading transition-all shrink-0"
+            aria-label="Close"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- 4 Navigation Tabs -->
+        <div class="px-4 sm:px-6 pt-3 surface-card border-b border-theme flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button type="button" id="tabBtn-add" onclick="switchAdminTab('add')" class="admin-tab-btn shrink-0 px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition-colors" data-i18n="tabAddBook">
+            Add / Edit Book
+          </button>
+          <button type="button" id="tabBtn-catalog" onclick="switchAdminTab('catalog')" class="admin-tab-btn shrink-0 px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition-colors" data-i18n="tabCatalog">
+            Catalog &amp; Categories
+          </button>
+          <button type="button" id="tabBtn-brand" onclick="switchAdminTab('brand')" class="admin-tab-btn shrink-0 px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition-colors" data-i18n="tabBrand">
+            Brand Settings
+          </button>
+          <button type="button" id="tabBtn-launch" onclick="switchAdminTab('launch')" class="admin-tab-btn shrink-0 px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition-colors" data-i18n="tabLaunch">
+            Launch &amp; Backup
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+
+          <!-- ========== TAB 1: ADD / EDIT BOOK ========== -->
+          <div id="tabPanel-add" class="space-y-5 max-w-3xl mx-auto">
+            <!-- Amazon Auto-Fill Card -->
+            <div class="p-4 sm:p-5 rounded-2xl surface-accent-soft border border-amberWing/40 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-burntOrange text-white flex items-center justify-center text-xs font-bold">AI</span>
+                  <h3 class="font-display text-lg font-bold text-heading" data-i18n="autoFillTitle">Auto-Fill from Amazon Link</h3>
+                </div>
+                <span class="text-[11px] font-semibold text-accent" data-i18n="autoFillTag">Smart Extraction</span>
+              </div>
+              <p class="text-xs text-body" data-i18n="autoFillDesc">
+                Paste any Amazon book URL to automatically extract title, author, prices, cover, description, and best category.
+              </p>
+
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="amazonAutoFillInput" type="text" dir="ltr" placeholder="https://www.amazon.com/dp/..." class="flex-1 px-3.5 py-2.5 text-sm rounded-xl theme-input" />
+                <button
+                  type="button"
+                  id="fetchAmazonBtn"
+                  onclick="runAmazonAutoFill()"
+                  class="px-4 py-2.5 rounded-xl btn-primary text-xs sm:text-sm font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2 shadow-sm"
+                >
+                  <svg id="fetchSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                  </svg>
+                  <span id="fetchBtnText" data-i18n="fetchDetailsBtn">Auto-Fill from Amazon</span>
+                </button>
+              </div>
+
+              <div id="autoFillStatus" class="hidden text-xs font-medium text-heading px-3 py-2 rounded-xl surface-card border border-theme"></div>
+
+              <!-- Quick-Paste Fallback -->
+              <div class="pt-1">
+                <button type="button" onclick="toggleQuickPaste()" class="text-xs font-semibold text-accent hover:underline inline-flex items-center gap-1">
+                  <span data-i18n="quickPasteToggle">Or paste copied text from the Amazon page</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <div id="quickPastePanel" class="hidden mt-2.5 space-y-2">
+                  <textarea id="quickPasteTextarea" rows="3" data-i18n-placeholder="quickPastePlaceholder" placeholder="Paste Amazon page text..." class="w-full px-3.5 py-2.5 text-xs rounded-xl theme-input"></textarea>
+                  <button type="button" id="extractPasteBtn" onclick="runQuickPasteExtraction()" class="px-4 py-2 rounded-xl bg-navy text-white hover:bg-burntOrange text-xs font-semibold transition-colors">
+                    <span data-i18n="extractWithAI">Extract with AI</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Book Form -->
+            <form id="adminBookForm" class="surface-card p-5 rounded-2xl border border-theme space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 id="adminFormTitle" class="font-display text-lg font-bold text-heading" data-i18n="addNewBook">Add New Book</h3>
+                <button type="button" id="cancelEditBtn" onclick="resetAdminForm()" class="hidden text-xs font-semibold text-muted hover:text-heading" data-i18n="cancelEdit">
+                  Cancel Edit
+                </button>
+              </div>
+              <input type="hidden" id="editBookId" />
+              <input type="hidden" id="formCoverData" />
+
+              <div>
+                <label for="formTitle" class="block text-xs font-semibold text-heading mb-1" data-i18n="labelTitle">Book Title *</label>
+                <input id="formTitle" type="text" required class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="formAuthor" class="block text-xs font-semibold text-heading mb-1" data-i18n="labelAuthor">Author Name *</label>
+                  <input id="formAuthor" type="text" required class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input" />
+                </div>
+                <div>
+                  <label for="formCategory" class="block text-xs font-semibold text-heading mb-1" data-i18n="labelCategory">Category / Classification *</label>
+                  <select id="formCategory" required class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input"></select>
+                </div>
+              </div>
+
+              <!-- Quick-Add Custom Category Inline -->
+              <div class="flex items-center gap-2">
+                <input id="quickCustomCatInput" type="text" data-i18n-placeholder="quickAddCatPlaceholder" placeholder="Need a new category? Type name..." class="flex-1 px-3 py-2 text-xs rounded-xl theme-input" />
+                <button type="button" onclick="quickAddCustomCategory()" class="px-3.5 py-2 rounded-xl surface-section border border-theme text-xs font-semibold text-heading hover:border-burntOrange transition-colors" data-i18n="addCategoryBtn">
+                  + Add Category
+                </button>
+              </div>
+
+              <!-- Optional Metadata -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label for="formAge" class="block text-xs font-semibold text-heading mb-1" data-i18n="labelAge">Audience / Age</label>
+                  <input id="formAge" type="text" placeholder="e.g. Ages 4–8" class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input" />
+                </div>
+                <div>
+                  <label for="formPages" class="block text-xs font-semibold text-heading mb-1" data-i18n="labelPages">Page Count</label>
+                  <input id="formPages" type="text" placeholder="e.g. 120" class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input" />
+                </div>
+                <div>
+                  <label for="formBookLang" class="block text-xs font-semibold text-heading mb-1" data-i18n="labelBookLang">Book Language</label>
+                  <input id="formBookLang" type="text" placeholder="e.g. Arabic / English" class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input" />
+                </div>
+              </div>
+
+              <!-- Cover Image Upload & URL -->
+              <div class="p-3.5 rounded-2xl surface-section border border-theme space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-heading uppercase tracking-wider" data-i18n="labelCover">Book Cover Image</span>
+                  <button type="button" id="clearCoverBtn" onclick="clearCoverPreview()" class="hidden text-[11px] font-semibold text-rose-500 hover:underline" data-i18n="removeImage">
+                    Remove Image
+                  </button>
+                </div>
+                <div class="flex items-start gap-3.5">
+                  <div id="coverPreviewBox" class="w-16 shrink-0 rounded-lg overflow-hidden border border-theme surface-card" style="aspect-ratio: 2/3;"></div>
+                  <div class="flex-1 space-y-2 min-w-0">
+                    <label class="flex items-center justify-center gap-2 px-3 py-2 rounded-xl surface-card border border-theme hover:border-burntOrange text-xs font-semibold text-heading cursor-pointer transition-colors">
+                      <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                      </svg>
+                      <span data-i18n="uploadCoverBtn">Upload Cover from Device</span>
+                      <input id="formCoverFile" type="file" accept="image/*" class="hidden" />
+                    </label>
+                    <input id="formCoverUrl" type="text" dir="ltr" data-i18n-placeholder="coverUrlPlaceholder" placeholder="Or paste cover image URL (https://...)" class="w-full px-3 py-2 text-xs rounded-xl theme-input" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Amazon Links & Pricing -->
+              <div class="p-3.5 rounded-2xl surface-section border border-theme space-y-3">
+                <div class="text-xs font-bold text-accent uppercase tracking-wider" data-i18n="amazonLinksHeading">Amazon Links &amp; Pricing</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div class="sm:col-span-2">
+                    <label for="formPaperbackUrl" class="block text-[11px] font-semibold text-heading mb-1" data-i18n="labelPaperbackUrl">Paperback / Primary Amazon URL</label>
+                    <input id="formPaperbackUrl" type="text" dir="ltr" placeholder="https://www.amazon.com/dp/..." class="w-full px-3 py-2 text-xs rounded-xl theme-input" />
+                  </div>
+                  <div>
+                    <label for="formPaperbackPrice" class="block text-[11px] font-semibold text-heading mb-1" data-i18n="labelPaperbackPrice">Paperback Price</label>
+                    <input id="formPaperbackPrice" type="text" dir="ltr" placeholder="$14.99" class="w-full px-3 py-2 text-xs rounded-xl theme-input" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div class="sm:col-span-2">
+                    <label for="formKindleUrl" class="block text-[11px] font-semibold text-heading mb-1" data-i18n="labelKindleUrl">Kindle eBook Amazon URL (Optional)</label>
+                    <input id="formKindleUrl" type="text" dir="ltr" placeholder="https://www.amazon.com/dp/..." class="w-full px-3 py-2 text-xs rounded-xl theme-input" />
+                  </div>
+                  <div>
+                    <label for="formKindlePrice" class="block text-[11px] font-semibold text-heading mb-1" data-i18n="labelKindlePrice">Kindle Price</label>
+                    <input id="formKindlePrice" type="text" dir="ltr" placeholder="$4.99" class="w-full px-3 py-2 text-xs rounded-xl theme-input" />
+                  </div>
+                </div>
+                <p id="formLinkError" class="hidden text-xs font-semibold text-rose-500" data-i18n="linkErrorMsg">
+                  Please provide at least one Amazon URL.
+                </p>
+              </div>
+
+              <div>
+                <label for="formDescription" class="block text-xs font-semibold text-heading mb-1" data-i18n="labelDescription">Book Description / Synopsis</label>
+                <textarea id="formDescription" rows="4" class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input"></textarea>
+              </div>
+
+              <button type="submit" id="adminSubmitBtn" class="w-full py-3.5 rounded-xl btn-primary font-semibold text-sm shadow-sm" data-i18n="publishBookBtn">
+                Publish Book to Library
+              </button>
+            </form>
+          </div>
+
+          <!-- ========== TAB 2: CATALOG & CATEGORIES ========== -->
+          <div id="tabPanel-catalog" class="hidden space-y-6 max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <!-- Saved Books List -->
+              <div class="lg:col-span-7 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display text-lg font-bold text-heading">
+                    <span data-i18n="booksInLibrary">Books in Your Library</span> (<span id="adminListCount">0</span>)
+                  </h3>
+                  <select id="adminCatFilter" onchange="renderAdminList()" class="theme-input rounded-xl px-3 py-1.5 text-xs font-medium"></select>
+                </div>
+                <div id="adminBookList" class="space-y-3"></div>
+              </div>
+
+              <!-- Custom Categories Manager -->
+              <div class="lg:col-span-5 space-y-4">
+                <div class="surface-card p-5 rounded-2xl border border-theme space-y-3">
+                  <h3 class="font-display text-lg font-bold text-heading" data-i18n="manageCategoriesTitle">Custom Categories</h3>
+                  <p class="text-xs text-muted" data-i18n="manageCategoriesDesc">
+                    7 curated categories are built-in and translated in all 6 languages. Add your own custom categories below.
+                  </p>
+                  <div class="flex gap-2">
+                    <input id="newCustomCatInput" type="text" data-i18n-placeholder="quickAddCatPlaceholder" placeholder="Category name..." class="flex-1 px-3 py-2 text-xs rounded-xl theme-input" />
+                    <button type="button" onclick="addCustomCategoryFromTab()" class="px-3.5 py-2 rounded-xl btn-primary text-xs font-semibold" data-i18n="addBtn">Add</button>
+                  </div>
+                  <div id="customCategoriesList" class="space-y-2 pt-2"></div>
+                </div>
+
+                <!-- Danger Zone: Reset to 0 -->
+                <div class="surface-card p-5 rounded-2xl border border-rose-500/20 space-y-3">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-rose-500" data-i18n="resetZoneTitle">Reset Catalog</h4>
+                  <button
+                    type="button"
+                    id="resetCatalogBtn"
+                    onclick="handleResetCatalogClick()"
+                    class="w-full px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 border border-rose-500/30 text-xs font-semibold transition-colors"
+                    data-i18n="resetCatalog"
+                  >
+                    Reset to 0 Books
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== TAB 3: BRAND SETTINGS ========== -->
+          <div id="tabPanel-brand" class="hidden max-w-2xl mx-auto space-y-5">
+            <form id="brandSettingsForm" class="surface-card p-5 sm:p-6 rounded-2xl border border-theme space-y-4">
+              <h3 class="font-display text-xl font-bold text-heading" data-i18n="brandSettingsTitle">Brand &amp; Storefront Settings</h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="brandNameInput" class="block text-xs font-semibold text-heading mb-1" data-i18n="labelStoreName">Store Name</label>
+                  <input id="brandNameInput" type="text" class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input" />
+                </div>
+                <div>
+                  <label for="brandSubInput" class="block text-xs font-semibold text-heading mb-1" data-i18n="labelStoreSub">Subtitle</label>
+                  <input id="brandSubInput" type="text" class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input" />
+                </div>
+              </div>
+
+              <!-- Logo Upload -->
+              <div class="p-4 rounded-2xl surface-section border border-theme space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-heading uppercase tracking-wider" data-i18n="labelLogo">Brand Logo (PNG/JPG)</span>
+                  <button type="button" id="resetLogoBtn" onclick="resetCustomLogo()" class="hidden text-xs font-semibold text-rose-500 hover:underline" data-i18n="useVectorLogo">
+                    Restore Vector Emblem
+                  </button>
+                </div>
+                <p class="text-xs text-muted" data-i18n="brandSettingsDesc">
+                  The Paper Wings vector emblem is active by default. Upload your own PNG/JPG logo to replace it across the site.
+                </p>
+                <label class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl surface-card border border-theme hover:border-burntOrange text-xs font-semibold text-heading cursor-pointer transition-colors">
+                  <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                  </svg>
+                  <span data-i18n="uploadLogoBtn">Upload Custom PNG Logo</span>
+                  <input id="customLogoInput" type="file" accept="image/*" class="hidden" />
+                </label>
+              </div>
+
+              <!-- Author & Social Links -->
+              <div class="space-y-3 pt-2">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-accent" data-i18n="socialLinksHeading">Author &amp; Social Links (Shown in Footer)</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="socialAmazon" class="block text-[11px] font-semibold text-heading mb-1">Amazon Author Page</label>
+                    <input id="socialAmazon" type="text" dir="ltr" placeholder="https://www.amazon.com/author/..." class="w-full px-3 py-2 text-xs rounded-xl theme-input" />
+                  </div>
+                  <div>
+                    <label for="socialInstagram" class="block text-[11px] font-semibold text-heading mb-1">Instagram</label>
+                    <input id="socialInstagram" type="text" dir="ltr" placeholder="https://instagram.com/..." class="w-full px-3 py-2 text-xs rounded-xl theme-input" />
+                  </div>
+                  <div>
+                    <label for="socialPinterest" class="block text-[11px] font-semibold text-heading mb-1">Pinterest</label>
+                    <input id="socialPinterest" type="text" dir="ltr" placeholder="https://pinterest.com/..." class="w-full px-3 py-2 text-xs rounded-xl theme-input" />
+                  </div>
+                  <div>
+                    <label for="socialYoutube" class="block text-[11px] font-semibold text-heading mb-1">YouTube</label>
+                    <input id="socialYoutube" type="text" dir="ltr" placeholder="https://youtube.com/..." class="w-full px-3 py-2 text-xs rounded-xl theme-input" />
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl btn-primary text-sm font-semibold shadow-sm" data-i18n="saveBrandBtn">
+                Save Brand Settings
+              </button>
+            </form>
+          </div>
+
+          <!-- ========== TAB 4: LAUNCH & BACKUP ========== -->
+          <div id="tabPanel-launch" class="hidden max-w-3xl mx-auto space-y-5">
+            <!-- One-Click Ready-to-Launch Download Card -->
+            <div class="p-5 sm:p-6 rounded-2xl surface-accent-soft border border-amberWing/40 space-y-4">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-burntOrange text-white flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display text-xl font-bold text-heading" data-i18n="launchCardTitle">Download Ready-to-Launch index.html</h3>
+                  <p class="text-xs sm:text-sm text-body mt-1" data-i18n="launchCardDesc">
+                    Packages all your current books, custom categories, brand settings, and logo directly inside a single index.html file set to public Visitor Mode by default (with a discreet lock icon in the footer to unlock Owner Mode anytime).
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="downloadLaunchReadyHTML()"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl btn-primary text-sm font-bold shadow-md"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span data-i18n="downloadLaunchBtn">Download Ready-to-Launch index.html</span>
+              </button>
+            </div>
+
+            <!-- JSON Backup & Restore -->
+            <div class="surface-card p-5 rounded-2xl border border-theme space-y-3">
+              <h3 class="font-display text-lg font-bold text-heading" data-i18n="backupTitle">Catalog Backup (JSON)</h3>
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" onclick="exportCatalogJSON()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl surface-section border border-theme text-heading text-xs font-semibold hover:border-burntOrange transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                  <span data-i18n="exportJson">Export Catalog (JSON)</span>
+                </button>
+                <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl surface-section border border-theme text-heading text-xs font-semibold cursor-pointer hover:border-burntOrange transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                  <span data-i18n="importJson">Import Catalog (JSON)</span>
+                  <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Step-by-Step Free Hosting Guide -->
+            <div class="surface-card p-5 rounded-2xl border border-theme space-y-3">
+              <h3 class="font-display text-lg font-bold text-heading" data-i18n="hostingGuideTitle">How to Launch for Free (iPad, Phone, or PC)</h3>
+              <ol class="space-y-2.5 text-xs sm:text-sm text-body list-decimal list-inside">
+                <li data-i18n="hostStep1">Add your books and customize your brand, then click "Download Ready-to-Launch index.html" above.</li>
+                <li data-i18n="hostStep2">Place the downloaded index.html file inside a new folder (e.g., paper-wings).</li>
+                <li data-i18n="hostStep3">Go to Netlify Drop (app.netlify.com/drop), GitHub Pages, or Cloudflare Pages and drag-and-drop your folder.</li>
+                <li data-i18n="hostStep4">Your bookstore is live instantly with a free HTTPS link ready to share on Instagram, Pinterest, and Amazon!</li>
+              </ol>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-5 py-3 rounded-2xl bg-navy text-white text-sm font-medium shadow-xl flex items-center gap-2.5 border border-white/15">
+      <span class="w-2 h-2 rounded-full bg-amberWing"></span>
+      <span id="toastMessage">Saved</span>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * Paper Wings Library — 6-Language, Categorized, Launch-Ready Amazon Bookstore
+     */
+    const STORAGE_KEY = 'paper_wings_library_v1';
+    const LEGACY_KEY = 'paper_wings_library_v2';
+    const CUSTOM_CATS_KEY = 'paper_wings_custom_cats_v1';
+    const BRAND_KEY = 'paper_wings_brand_v1';
+    const LANG_KEY = 'paper_wings_lang';
+    const THEME_KEY = 'paper_wings_theme';
+    const LOGO_KEY = 'paper_wings_logo';
+    const GEMINI_API_KEY = ''; // Automatically injected at runtime
+
+    // ==================== 6 SUPPORTED LANGUAGES ====================
+    const LANGUAGES = [
+      { code: 'ar', label: 'العربية', dir: 'rtl' },
+      { code: 'en', label: 'English', dir: 'ltr' },
+      { code: 'zh', label: '中文', dir: 'ltr' },
+      { code: 'fr', label: 'Français', dir: 'ltr' },
+      { code: 'hi', label: 'हिन्दी', dir: 'ltr' },
+      { code: 'de', label: 'Deutsch', dir: 'ltr' },
+    ];
+
+    // ==================== 7 BUILT-IN CURATED CATEGORIES ====================
+    const BUILTIN_CATEGORIES = [
+      {
+        key: 'children_stories',
+        icon: '📖',
+        badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
+        names: {
+          ar: 'قصص الأطفال التربوية',
+          en: "Children's Moral Stories",
+          zh: '儿童品德故事',
+          fr: 'Contes Moraux pour Enfants',
+          hi: 'बच्चों की नैतिक कहानियाँ',
+          de: 'Moralische Kindergeschichten',
+        },
+      },
+      {
+        key: 'psychology',
+        icon: '🧠',
+        badgeClass: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300',
+        names: {
+          ar: 'علم النفس وتطوير الذات',
+          en: 'Psychology & Self-Growth',
+          zh: '心理学与自我成长',
+          fr: 'Psychologie & Développement',
+          hi: 'मनोविज्ञान और आत्म-विकास',
+          de: 'Psychologie & Persönlichkeit',
+        },
+      },
+      {
+        key: 'coloring_activity',
+        icon: '🎨',
+        badgeClass: 'bg-rose-500/15 text-rose-700 dark:text-rose-300',
+        names: {
+          ar: 'كتب التلوين والأنشطة',
+          en: 'Coloring & Activity Books',
+          zh: '涂色与益智活动书',
+          fr: "Coloriage & Livres d'Activités",
+          hi: 'रंग भरने और गतिविधि पुस्तकें',
+          de: 'Mal- & Aktivitätsbücher',
+        },
+      },
+      {
+        key: 'values_heritage',
+        icon: '🌙',
+        badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+        names: {
+          ar: 'القيم الإنسانية والإسلامية',
+          en: 'Human & Islamic Values',
+          zh: '人文与伊斯兰价值观',
+          fr: 'Valeurs Humaines & Islamiques',
+          hi: 'मानवीय और इस्लामी मूल्य',
+          de: 'Menschliche & Islamische Werte',
+        },
+      },
+      {
+        key: 'health_medical',
+        icon: '🩺',
+        badgeClass: 'bg-teal-500/15 text-teal-700 dark:text-teal-300',
+        names: {
+          ar: 'الصحة والأدلة الطبية',
+          en: 'Health & Medical Guides',
+          zh: '健康与医学指南',
+          fr: 'Santé & Guides Médicaux',
+          hi: 'स्वास्थ्य और चिकित्सा गाइड',
+          de: 'Gesundheit & Medizin',
+        },
+      },
+      {
+        key: 'educational',
+        icon: '🎓',
+        badgeClass: 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
+        names: {
+          ar: 'تعليمي ومعرفي',
+          en: 'Educational & Knowledge',
+          zh: '教育与科普知识',
+          fr: 'Éducation & Savoir',
+          hi: 'शैक्षिक और ज्ञान',
+          de: 'Bildung & Wissen',
+        },
+      },
+      {
+        key: 'literature',
+        icon: '🪶',
+        badgeClass: 'bg-orange-500/15 text-orange-700 dark:text-orange-300',
+        names: {
+          ar: 'الروايات والأدب',
+          en: 'Fiction & Literature',
+          zh: '小说与文学',
+          fr: 'Romans & Littérature',
+          hi: 'कथा और साहित्य',
+          de: 'Belletristik & Literatur',
+        },
+      },
+    ];
+
+    // ==================== 6-LANGUAGE UI DICTIONARY ====================
+    const I18N = {
+      ar: {
+        searchPlaceholder: 'ابحث بالعنوان، المؤلف، أو التصنيف...',
+        visitorView: 'معاينة الزائر',
+        visitorViewTitle: 'معاينة المكتبة كما يراها الزوار',
+        manageLibrary: 'إدارة المكتبة',
+        heroBadge: 'المتجر الرسمي المرتبط مباشرة بأمازون',
+        heroTitle: 'كتب صُنعت لتحلّق بأفكارك، متوفرة مباشرة عبر أمازون',
+        heroSubtitle: 'مرحباً بك في مكتبة أجنحة الورق — مساحة قراءة هادئة ومريحة للعين تعرض الإصدارات الورقية والرقمية (كيندل) مع توجيه مباشر للشراء من أمازون.',
+        booksPublished: 'كتاب منشور',
+        activeShelves: 'تصنيف نشط',
+        heroAmazonNote: 'شراء مباشر وآمن عبر أمازون',
+        libraryShelves: 'رفوف المكتبة',
+        viewGrid: 'شبكة',
+        viewShelves: 'رفوف التصنيفات',
+        sortBy: 'ترتيب حسب',
+        sortNewest: 'الأحدث إضافة',
+        sortTitle: 'العنوان: أ–ي',
+        sortPriceLow: 'السعر: من الأقل',
+        sortPriceHigh: 'السعر: من الأعلى',
+        allBooks: 'الكل',
+        emptyTitle: 'لا توجد كتب على الرفوف بعد (0)',
+        emptyDescOwner: 'مكتبة أجنحة الورق جاهزة لإضافة أول كتاب. الصق رابط الكتاب من أمازون ليتم جلب السعر والوصف والتصنيف تلقائياً.',
+        emptyDescVisitor: 'إصدارات جديدة في طريقها إلى الرفوف قريباً. يسعدنا عودتك لاحقاً.',
+        addFirstBook: 'أضف كتابك الأول',
+        noMatchTitle: 'لم يتم العثور على كتب مطابقة',
+        noMatchDesc: 'جرّب تعديل كلمات البحث أو العودة لعرض جميع التصنيفات.',
+        clearFilters: 'مسح البحث والتصفية',
+        footerNote: 'مكتبة أجنحة الورق — جميع الكتب متوفرة للشراء المباشر عبر أمازون.',
+        exitVisitorMode: 'وضع معاينة الزائر • خروج',
+        buyOnAmazon: 'اشترِ من أمازون',
+        detailsBtn: 'التفاصيل',
+        shareBook: 'مشاركة الكتاب',
+        paperback: 'نسخة ورقية',
+        kindle: 'نسخة كيندل',
+        availableOnAmazon: 'متوفر على أمازون',
+        selectEdition: 'اختر النسخة على أمازون',
+        viewOnAmazon: 'عرض على أمازون',
+        byAuthor: 'تأليف',
+        adminTitlePrefix: 'إدارة المكتبة',
+        adminSub: 'أضف الكتب، نظّم التصنيفات، خصّص الهوية، وحمّل موقعك الجاهز للإطلاق.',
+        tabAddBook: 'إضافة / تعديل كتاب',
+        tabCatalog: 'الكتب والتصنيفات',
+        tabBrand: 'إعدادات الهوية',
+        tabLaunch: 'إطلاق الموقع والنسخ',
+        autoFillTitle: 'الملء التلقائي من رابط أمازون',
+        autoFillTag: 'استخراج ذكي',
+        autoFillDesc: 'الصق أي رابط كتاب من أمازون لجلب العنوان والمؤلف والسعر والوصف والغلاف والتصنيف المناسب تلقائياً.',
+        fetchDetailsBtn: 'جلب البيانات تلقائياً',
+        fetchingBtn: 'جاري الجلب...',
+        quickPasteToggle: 'أو الصق النص المنسوخ من صفحة أمازون',
+        quickPastePlaceholder: 'انسخ محتوى صفحة الكتاب من أمازون والصقه هنا لاستخراجه بالذكاء الاصطناعي...',
+        extractWithAI: 'استخراج بالذكاء الاصطناعي',
+        addNewBook: 'إضافة كتاب جديد',
+        editBookTitle: 'تعديل الكتاب',
+        cancelEdit: 'إلغاء التعديل',
+        labelTitle: 'عنوان الكتاب *',
+        labelAuthor: 'اسم المؤلف *',
+        labelCategory: 'التصنيف *',
+        quickAddCatPlaceholder: 'تحتاج تصنيفاً جديداً؟ اكتب اسمه هنا...',
+        addCategoryBtn: '+ إضافة تصنيف',
+        addBtn: 'إضافة',
+        labelAge: 'الفئة العمرية',
+        labelPages: 'عدد الصفحات',
+        labelBookLang: 'لغة الكتاب',
+        labelCover: 'صورة غلاف الكتاب',
+        removeImage: 'إزالة الصورة',
+        uploadCoverBtn: 'رفع غلاف من الجهاز',
+        coverUrlPlaceholder: 'أو الصق رابط صورة الغلاف (https://...)',
+        amazonLinksHeading: 'روابط أمازون والأسعار',
+        labelPaperbackUrl: 'رابط النسخة الورقية / الأساسي على أمازون',
+        labelPaperbackPrice: 'سعر الورقي',
+        labelKindleUrl: 'رابط نسخة كيندل (اختياري)',
+        labelKindlePrice: 'سعر كيندل',
+        linkErrorMsg: 'يرجى إدخال رابط أمازون واحد على الأقل.',
+        labelDescription: 'وصف الكتاب / النبذة',
+        publishBookBtn: 'نشر الكتاب في المكتبة',
+        updateBookBtn: 'حفظ التعديلات',
+        booksInLibrary: 'الكتب في مكتبتك',
+        noBooksAdmin: 'لم تتم إضافة أي كتب بعد (0)',
+        noBooksAdminSub: 'استخدم الملء التلقائي من أمازون أو النموذج لإضافة أول إصدار.',
+        amazonLinked: 'مرتبط بأمازون',
+        editBtn: 'تعديل',
+        deleteBtn: 'حذف',
+        confirmBtn: 'تأكيد',
+        manageCategoriesTitle: 'التصنيفات المخصصة',
+        manageCategoriesDesc: 'تتوفر 7 تصنيفات أساسية مترجمة بجميع اللغات الست. يمكنك إضافة تصنيفاتك الخاصة أدناه.',
+        noCustomCats: 'لا توجد تصنيفات مخصصة بعد.',
+        resetZoneTitle: 'تصفير المكتبة',
+        resetCatalog: 'تصفير المكتبة (0 كتب)',
+        resetCatalogConfirm: 'اضغط مرة أخرى لتأكيد التصفير (0 كتب)',
+        brandSettingsTitle: 'إعدادات الهوية والشعار',
+        labelStoreName: 'اسم المكتبة',
+        labelStoreSub: 'العنوان الفرعي',
+        labelLogo: 'شعار المكتبة (PNG/JPG)',
+        brandSettingsDesc: 'شعار أجنحة الورق المتجهي مفعّل افتراضياً. يمكنك رفع شعارك الخاص لاستبداله.',
+        uploadLogoBtn: 'رفع شعار PNG مخصص',
+        useVectorLogo: 'استعادة الشعار المتجهي',
+        socialLinksHeading: 'روابط المؤلف والتواصل (تظهر في التذييل)',
+        saveBrandBtn: 'حفظ إعدادات الهوية',
+        launchCardTitle: 'تحميل ملف index.html جاهز للإطلاق',
+        launchCardDesc: 'يقوم بتضمين جميع كتبك وتصنيفاتك وشعارك مباشرة داخل ملف index.html واحد بوضع الزائر افتراضياً (مع أيقونة قفل صغيرة في التذييل للدخول لوضع الإدارة في أي وقت).',
+        downloadLaunchBtn: 'تحميل index.html الجاهز للإطلاق',
+        backupTitle: 'النسخ الاحتياطي للمكتبة (JSON)',
+        exportJson: 'تصدير المكتبة (JSON)',
+        importJson: 'استيراد المكتبة (JSON)',
+        hostingGuideTitle: 'طريقة إطلاق الموقع مجاناً (من الآيباد أو الجوال أو الكمبيوتر)',
+        hostStep1: 'أضف كتبك وخصّص هويتك، ثم اضغط على زر "تحميل index.html الجاهز للإطلاق" أعلاه.',
+        hostStep2: 'ضع ملف index.html داخل مجلد جديد (مثلاً: paper-wings).',
+        hostStep3: 'افتح Netlify Drop (app.netlify.com/drop) أو GitHub Pages أو Cloudflare Pages واسحب المجلد إليه.',
+        hostStep4: 'سيصبح موقعك متاحاً فوراً برابط HTTPS مجاني جاهز للمشاركة على إنستغرام وبنترست وأمازون!',
+        shelfCountZero: '0 كتب موجودة حالياً على الرفوف',
+        shelfCountShowing: (s, tot) => `عرض ${s} من أصل ${tot} كتاب`,
+        statusStep1: '1/3: تحليل رابط أمازون ومعرّف الكتاب (ASIN)...',
+        statusStep2: '2/3: قراءة صفحة أمازون وبيانات Google Books...',
+        statusStep3: '3/3: استخراج السعر والوصف والتصنيف عبر الذكاء الاصطناعي...',
+        statusDone: 'تم الملء التلقائي بنجاح! راجع البيانات أدناه ثم اضغط نشر.',
+        statusPartial: 'قيّد أمازون القراءة المباشرة — يمكنك لصق نص صفحة أمازون أدناه لاستخراج كامل بالذكاء الاصطناعي.',
+        statusInvalidUrl: 'يرجى لصق رابط كتاب صحيح من أمازون أولاً.',
+        statusPasteEmpty: 'يرجى لصق النص المنسوخ من صفحة أمازون أولاً.',
+        toastSaved: 'تم نشر الكتاب في المكتبة',
+        toastUpdated: 'تم تحديث بيانات الكتاب',
+        toastDeleted: 'تم حذف الكتاب',
+        toastReset: 'تم تصفير المكتبة إلى 0 كتب',
+        toastExported: 'تم تصدير ملف JSON بنجاح',
+        toastLaunchDownloaded: 'تم تحميل index.html الجاهز للإطلاق!',
+        toastBrandSaved: 'تم حفظ إعدادات الهوية',
+        toastLogoUpdated: 'تم حفظ الشعار المخصص',
+        toastLogoReset: 'تمت استعادة الشعار المتجهي',
+        toastCoverReady: 'تم ضغط صورة الغلاف وتجهيزها',
+        toastCatAdded: 'تمت إضافة التصنيف الجديد',
+        toastCopied: 'تم نسخ رابط الكتاب للمشاركة',
+      },
+      en: {
+        searchPlaceholder: 'Search by title, author, or category...',
+        visitorView: 'Visitor View',
+        visitorViewTitle: 'Preview storefront as a visitor',
+        manageLibrary: 'Manage Library',
+        heroBadge: 'Official Direct-to-Amazon Bookstore',
+        heroTitle: 'Stories Crafted to Take Flight, Fulfilled Directly by Amazon',
+        heroSubtitle: 'Welcome to Paper Wings Library — a calm, eye-comfortable reading space showcasing official Kindle eBook and Paperback releases available directly on Amazon.',
+        booksPublished: 'Books Published',
+        activeShelves: 'Active Categories',
+        heroAmazonNote: 'Direct purchase on Amazon',
+        libraryShelves: 'Library Shelves',
+        viewGrid: 'Grid',
+        viewShelves: 'Category Shelves',
+        sortBy: 'Sort by',
+        sortNewest: 'Newest Added',
+        sortTitle: 'Title: A–Z',
+        sortPriceLow: 'Price: Low to High',
+        sortPriceHigh: 'Price: High to Low',
+        allBooks: 'All',
+        emptyTitle: '0 Books on the Shelves Yet',
+        emptyDescOwner: 'Paper Wings Library is ready for its first official Amazon release. Paste any Amazon link to auto-fill price, description, and category.',
+        emptyDescVisitor: 'New releases are arriving soon. Check back shortly to explore our curated Amazon collection.',
+        addFirstBook: 'Add Your First Book',
+        noMatchTitle: 'No matching books found',
+        noMatchDesc: 'Try adjusting your search keywords or switching back to all categories.',
+        clearFilters: 'Clear Search & Filters',
+        footerNote: 'Paper Wings Library — All books are fulfilled directly through Amazon.',
+        exitVisitorMode: 'Visitor Preview Mode • Exit',
+        buyOnAmazon: 'Buy on Amazon',
+        detailsBtn: 'Details',
+        shareBook: 'Share Book',
+        paperback: 'Paperback',
+        kindle: 'Kindle eBook',
+        availableOnAmazon: 'Available on Amazon',
+        selectEdition: 'Select Amazon Edition',
+        viewOnAmazon: 'View on Amazon',
+        byAuthor: 'by',
+        adminTitlePrefix: 'Manage Library',
+        adminSub: 'Add books, organize categories, customize branding, and download your launch-ready website.',
+        tabAddBook: 'Add / Edit Book',
+        tabCatalog: 'Catalog & Categories',
+        tabBrand: 'Brand Settings',
+        tabLaunch: 'Launch & Backup',
+        autoFillTitle: 'Auto-Fill from Amazon Link',
+        autoFillTag: 'Smart Extraction',
+        autoFillDesc: 'Paste any Amazon book URL to automatically extract title, author, prices, cover, description, and best matching category.',
+        fetchDetailsBtn: 'Auto-Fill from Amazon',
+        fetchingBtn: 'Fetching...',
+        quickPasteToggle: 'Or paste copied text from the Amazon page',
+        quickPastePlaceholder: 'Copy text from the Amazon product page and paste it here...',
+        extractWithAI: 'Extract with AI',
+        addNewBook: 'Add New Book',
+        editBookTitle: 'Edit Book',
+        cancelEdit: 'Cancel Edit',
+        labelTitle: 'Book Title *',
+        labelAuthor: 'Author Name *',
+        labelCategory: 'Category / Classification *',
+        quickAddCatPlaceholder: 'Need a new category? Type name...',
+        addCategoryBtn: '+ Add Category',
+        addBtn: 'Add',
+        labelAge: 'Audience / Age',
+        labelPages: 'Page Count',
+        labelBookLang: 'Book Language',
+        labelCover: 'Book Cover Image',
+        removeImage: 'Remove Image',
+        uploadCoverBtn: 'Upload Cover from Device',
+        coverUrlPlaceholder: 'Or paste cover image URL (https://...)',
+        amazonLinksHeading: 'Amazon Links & Pricing',
+        labelPaperbackUrl: 'Paperback / Primary Amazon URL',
+        labelPaperbackPrice: 'Paperback Price',
+        labelKindleUrl: 'Kindle eBook Amazon URL (Optional)',
+        labelKindlePrice: 'Kindle Price',
+        linkErrorMsg: 'Please provide at least one Amazon URL.',
+        labelDescription: 'Book Description / Synopsis',
+        publishBookBtn: 'Publish Book to Library',
+        updateBookBtn: 'Update Book',
+        booksInLibrary: 'Books in Your Library',
+        noBooksAdmin: '0 Books Added Yet',
+        noBooksAdminSub: 'Use Amazon Auto-Fill or the form to publish your first release.',
+        amazonLinked: 'Amazon Linked',
+        editBtn: 'Edit',
+        deleteBtn: 'Delete',
+        confirmBtn: 'Confirm',
+        manageCategoriesTitle: 'Custom Categories',
+        manageCategoriesDesc: '7 curated categories are built-in and translated in all 6 languages. Add your own custom categories below.',
+        noCustomCats: 'No custom categories yet.',
+        resetZoneTitle: 'Reset Catalog',
+        resetCatalog: 'Reset to 0 Books',
+        resetCatalogConfirm: 'Click Again to Confirm Reset (0 Books)',
+        brandSettingsTitle: 'Brand & Storefront Settings',
+        labelStoreName: 'Store Name',
+        labelStoreSub: 'Subtitle',
+        labelLogo: 'Brand Logo (PNG/JPG)',
+        brandSettingsDesc: 'The Paper Wings vector emblem is active by default. Upload your own PNG/JPG logo to replace it across the site.',
+        uploadLogoBtn: 'Upload Custom PNG Logo',
+        useVectorLogo: 'Restore Vector Emblem',
+        socialLinksHeading: 'Author & Social Links (Shown in Footer)',
+        saveBrandBtn: 'Save Brand Settings',
+        launchCardTitle: 'Download Ready-to-Launch index.html',
+        launchCardDesc: 'Packages all your current books, custom categories, brand settings, and logo inside a single index.html file set to Visitor Mode by default (with a discreet footer lock icon to unlock Owner Mode anytime).',
+        downloadLaunchBtn: 'Download Ready-to-Launch index.html',
+        backupTitle: 'Catalog Backup (JSON)',
+        exportJson: 'Export Catalog (JSON)',
+        importJson: 'Import Catalog (JSON)',
+        hostingGuideTitle: 'How to Launch for Free (iPad, Phone, or PC)',
+        hostStep1: 'Add your books and customize your brand, then click "Download Ready-to-Launch index.html" above.',
+        hostStep2: 'Place the downloaded index.html file inside a new folder (e.g., paper-wings).',
+        hostStep3: 'Open Netlify Drop (app.netlify.com/drop), GitHub Pages, or Cloudflare Pages and drag-and-drop your folder.',
+        hostStep4: 'Your bookstore is live instantly with a free HTTPS link ready to share!',
+        shelfCountZero: '0 books currently on the shelves',
+        shelfCountShowing: (s, tot) => `Showing ${s} of ${tot} ${tot === 1 ? 'book' : 'books'}`,
+        statusStep1: '1/3: Parsing Amazon URL & ASIN...',
+        statusStep2: '2/3: Reading Amazon page & Google Books metadata...',
+        statusStep3: '3/3: Extracting price, description & category with AI...',
+        statusDone: 'Auto-fill complete! Review details below and click Publish.',
+        statusPartial: 'Amazon limited live access — paste copied Amazon text below for full AI extraction.',
+        statusInvalidUrl: 'Please paste a valid Amazon book URL first.',
+        statusPasteEmpty: 'Please paste text from the Amazon page first.',
+        toastSaved: 'Book published to library',
+        toastUpdated: 'Book updated successfully',
+        toastDeleted: 'Book removed',
+        toastReset: 'Library reset to 0 books',
+        toastExported: 'Catalog exported as JSON',
+        toastLaunchDownloaded: 'Ready-to-launch index.html downloaded!',
+        toastBrandSaved: 'Brand settings saved',
+        toastLogoUpdated: 'Custom logo saved',
+        toastLogoReset: 'Restored vector emblem',
+        toastCoverReady: 'Cover image compressed & ready',
+        toastCatAdded: 'Custom category added',
+        toastCopied: 'Book link copied to clipboard',
+      },
+      zh: {
+        searchPlaceholder: '按书名、作者或分类搜索...',
+        visitorView: '访客预览',
+        visitorViewTitle: '以访客身份预览书店',
+        manageLibrary: '管理书库',
+        heroBadge: '亚马逊官方直达书店',
+        heroTitle: '让思想展翅高飞的好书，亚马逊官方直购',
+        heroSubtitle: '欢迎来到纸翼图书馆（Paper Wings Library）——舒适护眼的精选阅读空间，所有纸质书与 Kindle 电子书均直达亚马逊购买。',
+        booksPublished: '已上架书籍',
+        activeShelves: '活跃分类',
+        heroAmazonNote: '亚马逊直接购买',
+        libraryShelves: '书库书架',
+        viewGrid: '网格视图',
+        viewShelves: '分类书架',
+        sortBy: '排序',
+        sortNewest: '最新添加',
+        sortTitle: '书名 A–Z',
+        sortPriceLow: '价格从低到高',
+        sortPriceHigh: '价格从高到低',
+        allBooks: '全部',
+        emptyTitle: '书架上暂无书籍 (0)',
+        emptyDescOwner: '纸翼图书馆已准备就绪。粘贴任意亚马逊书籍链接，即可自动提取价格、简介与分类。',
+        emptyDescVisitor: '新书即将上架，敬请期待。',
+        addFirstBook: '添加第一本书',
+        noMatchTitle: '未找到匹配的书籍',
+        noMatchDesc: '请尝试更换搜索关键词或切换至全部分类。',
+        clearFilters: '清除筛选',
+        footerNote: '纸翼图书馆 — 所有书籍均由亚马逊直接配送。',
+        exitVisitorMode: '访客预览模式 • 退出',
+        buyOnAmazon: '在亚马逊购买',
+        detailsBtn: '详情',
+        shareBook: '分享书籍',
+        paperback: '平装书',
+        kindle: 'Kindle 电子书',
+        availableOnAmazon: '亚马逊有售',
+        selectEdition: '选择亚马逊版本',
+        viewOnAmazon: '前往亚马逊查看',
+        byAuthor: '作者',
+        adminTitlePrefix: '管理书库',
+        adminSub: '添加书籍、管理分类、定制品牌，并一键下载可发布的网站文件。',
+        tabAddBook: '添加 / 编辑书籍',
+        tabCatalog: '书目与分类',
+        tabBrand: '品牌设置',
+        tabLaunch: '发布与备份',
+        autoFillTitle: '亚马逊链接智能填充',
+        autoFillTag: 'AI 提取',
+        autoFillDesc: '粘贴亚马逊图书链接，自动提取书名、作者、价格、封面、简介及最佳分类。',
+        fetchDetailsBtn: '自动获取信息',
+        fetchingBtn: '获取中...',
+        quickPasteToggle: '或粘贴从亚马逊页面复制的文本',
+        quickPastePlaceholder: '复制亚马逊商品页面文本并粘贴到此处...',
+        extractWithAI: 'AI 智能提取',
+        addNewBook: '添加新书',
+        editBookTitle: '编辑书籍',
+        cancelEdit: '取消编辑',
+        labelTitle: '书名 *',
+        labelAuthor: '作者 *',
+        labelCategory: '分类 *',
+        quickAddCatPlaceholder: '需要新分类？输入名称...',
+        addCategoryBtn: '+ 添加分类',
+        addBtn: '添加',
+        labelAge: '适读年龄',
+        labelPages: '页数',
+        labelBookLang: '书籍语言',
+        labelCover: '书籍封面',
+        removeImage: '移除图片',
+        uploadCoverBtn: '从设备上传封面',
+        coverUrlPlaceholder: '或粘贴封面图片链接 (https://...)',
+        amazonLinksHeading: '亚马逊链接与价格',
+        labelPaperbackUrl: '纸质书 / 主亚马逊链接',
+        labelPaperbackPrice: '纸质书价格',
+        labelKindleUrl: 'Kindle 电子书链接（可选）',
+        labelKindlePrice: 'Kindle 价格',
+        linkErrorMsg: '请至少填写一个亚马逊链接。',
+        labelDescription: '内容简介',
+        publishBookBtn: '发布到书库',
+        updateBookBtn: '保存修改',
+        booksInLibrary: '书库中的书籍',
+        noBooksAdmin: '暂未添加任何书籍 (0)',
+        noBooksAdminSub: '使用亚马逊自动填充或手动表单添加您的第一本书。',
+        amazonLinked: '已关联亚马逊',
+        editBtn: '编辑',
+        deleteBtn: '删除',
+        confirmBtn: '确认',
+        manageCategoriesTitle: '自定义分类',
+        manageCategoriesDesc: '内置 7 个精选分类并支持 6 种语言。您也可以在下方添加自定义分类。',
+        noCustomCats: '暂无自定义分类。',
+        resetZoneTitle: '重置书库',
+        resetCatalog: '重置为 0 本书',
+        resetCatalogConfirm: '再次点击确认重置 (0)',
+        brandSettingsTitle: '品牌与商店设置',
+        labelStoreName: '书店名称',
+        labelStoreSub: '副标题',
+        labelLogo: '品牌标志 (PNG/JPG)',
+        brandSettingsDesc: '默认使用纸翼矢量徽标，您也可以上传自己的 PNG/JPG 标志。',
+        uploadLogoBtn: '上传自定义标志',
+        useVectorLogo: '恢复矢量徽标',
+        socialLinksHeading: '作者与社交链接（显示在页脚）',
+        saveBrandBtn: '保存品牌设置',
+        launchCardTitle: '下载可直接发布的 index.html',
+        launchCardDesc: '将您的所有书籍、分类、品牌设置和标志打包进单个 index.html 文件，默认以访客模式打开（页脚保留隐藏锁图标可随时解锁管理）。',
+        downloadLaunchBtn: '下载可发布的 index.html',
+        backupTitle: '书库备份 (JSON)',
+        exportJson: '导出 JSON',
+        importJson: '导入 JSON',
+        hostingGuideTitle: '免费上线指南（支持 iPad、手机和电脑）',
+        hostStep1: '添加书籍并完成设置后，点击上方“下载可发布的 index.html”。',
+        hostStep2: '将下载的 index.html 放入一个新文件夹（如 paper-wings）。',
+        hostStep3: '打开 Netlify Drop (app.netlify.com/drop)、GitHub Pages 或 Cloudflare Pages 拖放该文件夹。',
+        hostStep4: '您的书店即刻上线，获得免费 HTTPS 链接！',
+        shelfCountZero: '当前书架上有 0 本书',
+        shelfCountShowing: (s, tot) => `显示 ${s} / 共 ${tot} 本书`,
+        statusStep1: '1/3: 解析亚马逊链接与 ASIN...',
+        statusStep2: '2/3: 读取亚马逊页面与 Google Books 数据...',
+        statusStep3: '3/3: 正在使用 AI 提取价格、简介与分类...',
+        statusDone: '自动填充完成！请检查以下信息并点击发布。',
+        statusPartial: '亚马逊限制了直接读取 — 请在下方粘贴页面文本进行 AI 提取。',
+        statusInvalidUrl: '请先粘贴有效的亚马逊图书链接。',
+        statusPasteEmpty: '请先粘贴亚马逊页面文本。',
+        toastSaved: '书籍已发布',
+        toastUpdated: '书籍已更新',
+        toastDeleted: '书籍已删除',
+        toastReset: '书库已重置为 0 本书',
+        toastExported: '已导出 JSON 备份',
+        toastLaunchDownloaded: '已下载可发布的 index.html！',
+        toastBrandSaved: '品牌设置已保存',
+        toastLogoUpdated: '自定义标志已保存',
+        toastLogoReset: '已恢复矢量徽标',
+        toastCoverReady: '封面已压缩就绪',
+        toastCatAdded: '已添加自定义分类',
+        toastCopied: '书籍链接已复制',
+      },
+      fr: {
+        searchPlaceholder: 'Rechercher par titre, auteur ou catégorie...',
+        visitorView: 'Vue Visiteur',
+        visitorViewTitle: 'Aperçu public de la librairie',
+        manageLibrary: 'Gérer la Librairie',
+        heroBadge: 'Librairie Officielle Direct-Amazon',
+        heroTitle: 'Des Histoires Prêtes à Prendre leur Envol, Livrées par Amazon',
+        heroSubtitle: 'Bienvenue à Paper Wings Library — un espace de lecture apaisant présentant nos éditions Kindle et Brochées disponibles directement sur Amazon.',
+        booksPublished: 'Livres Publiés',
+        activeShelves: 'Catégories Actives',
+        heroAmazonNote: 'Achat direct sur Amazon',
+        libraryShelves: 'Rayons de la Librairie',
+        viewGrid: 'Grille',
+        viewShelves: 'Rayons par Catégorie',
+        sortBy: 'Trier par',
+        sortNewest: 'Plus récents',
+        sortTitle: 'Titre : A–Z',
+        sortPriceLow: 'Prix croissant',
+        sortPriceHigh: 'Prix décroissant',
+        allBooks: 'Tous',
+        emptyTitle: '0 Livre sur les Rayons pour le Moment',
+        emptyDescOwner: 'Paper Wings Library est prête pour sa première sortie Amazon. Collez un lien Amazon pour remplir automatiquement les détails.',
+        emptyDescVisitor: 'De nouvelles sorties arrivent bientôt. Revenez vite !',
+        addFirstBook: 'Ajouter Votre Premier Livre',
+        noMatchTitle: 'Aucun livre trouvé',
+        noMatchDesc: 'Essayez de modifier votre recherche ou de réinitialiser les filtres.',
+        clearFilters: 'Effacer les filtres',
+        footerNote: 'Paper Wings Library — Tous les livres sont expédiés directement par Amazon.',
+        exitVisitorMode: 'Mode Visiteur • Quitter',
+        buyOnAmazon: 'Acheter sur Amazon',
+        detailsBtn: 'Détails',
+        shareBook: 'Partager',
+        paperback: 'Broché',
+        kindle: 'Kindle eBook',
+        availableOnAmazon: 'Disponible sur Amazon',
+        selectEdition: "Choisir l'édition Amazon",
+        viewOnAmazon: 'Voir sur Amazon',
+        byAuthor: 'par',
+        adminTitlePrefix: 'Gérer la Librairie',
+        adminSub: 'Ajoutez des livres, organisez les catégories et téléchargez votre site prêt à être lancé.',
+        tabAddBook: 'Ajouter / Modifier',
+        tabCatalog: 'Catalogue & Catégories',
+        tabBrand: 'Marque',
+        tabLaunch: 'Lancer & Sauvegarder',
+        autoFillTitle: 'Remplissage Auto depuis Amazon',
+        autoFillTag: 'Extraction IA',
+        autoFillDesc: 'Collez un lien Amazon pour extraire automatiquement titre, auteur, prix, couverture, description et catégorie.',
+        fetchDetailsBtn: 'Récupérer depuis Amazon',
+        fetchingBtn: 'Chargement...',
+        quickPasteToggle: 'Ou coller le texte copié de la page Amazon',
+        quickPastePlaceholder: 'Collez le texte de la page produit Amazon ici...',
+        extractWithAI: 'Extraire avec IA',
+        addNewBook: 'Ajouter un Nouveau Livre',
+        editBookTitle: 'Modifier le Livre',
+        cancelEdit: 'Annuler',
+        labelTitle: 'Titre du Livre *',
+        labelAuthor: 'Auteur *',
+        labelCategory: 'Catégorie *',
+        quickAddCatPlaceholder: 'Nouvelle catégorie ? Tapez le nom...',
+        addCategoryBtn: '+ Ajouter',
+        addBtn: 'Ajouter',
+        labelAge: 'Public / Âge',
+        labelPages: 'Pages',
+        labelBookLang: 'Langue du livre',
+        labelCover: 'Couverture du Livre',
+        removeImage: 'Supprimer',
+        uploadCoverBtn: 'Importer une couverture',
+        coverUrlPlaceholder: 'Ou coller une URL image (https://...)',
+        amazonLinksHeading: 'Liens Amazon & Prix',
+        labelPaperbackUrl: 'Lien Amazon Broché / Principal',
+        labelPaperbackPrice: 'Prix Broché',
+        labelKindleUrl: 'Lien Amazon Kindle (Optionnel)',
+        labelKindlePrice: 'Prix Kindle',
+        linkErrorMsg: 'Veuillez fournir au moins un lien Amazon.',
+        labelDescription: 'Description / Résumé',
+        publishBookBtn: 'Publier le Livre',
+        updateBookBtn: 'Mettre à jour',
+        booksInLibrary: 'Livres dans votre Librairie',
+        noBooksAdmin: '0 Livre Ajouté',
+        noBooksAdminSub: 'Utilisez le remplissage auto Amazon ou le formulaire.',
+        amazonLinked: 'Lié à Amazon',
+        editBtn: 'Modifier',
+        deleteBtn: 'Supprimer',
+        confirmBtn: 'Confirmer',
+        manageCategoriesTitle: 'Catégories Personnalisées',
+        manageCategoriesDesc: '7 catégories sont intégrées en 6 langues. Ajoutez vos propres catégories ci-dessous.',
+        noCustomCats: 'Aucune catégorie personnalisée.',
+        resetZoneTitle: 'Réinitialiser',
+        resetCatalog: 'Réinitialiser à 0 Livre',
+        resetCatalogConfirm: 'Cliquer encore pour confirmer (0)',
+        brandSettingsTitle: 'Paramètres de Marque',
+        labelStoreName: 'Nom de la Librairie',
+        labelStoreSub: 'Sous-titre',
+        labelLogo: 'Logo (PNG/JPG)',
+        brandSettingsDesc: "L'emblème vectoriel Paper Wings est actif par défaut. Importez votre PNG/JPG si souhaité.",
+        uploadLogoBtn: 'Importer un Logo PNG',
+        useVectorLogo: 'Restaurer le Logo Vectoriel',
+        socialLinksHeading: 'Liens Auteur & Réseaux (Pied de page)',
+        saveBrandBtn: 'Enregistrer',
+        launchCardTitle: 'Télécharger index.html Prêt à Lancer',
+        launchCardDesc: 'Intègre tous vos livres, catégories, réglages et logo dans un seul fichier index.html en mode Visiteur par défaut (avec un cadenas discret en pied de page pour déverrouiller).',
+        downloadLaunchBtn: 'Télécharger index.html Prêt à Lancer',
+        backupTitle: 'Sauvegarde du Catalogue (JSON)',
+        exportJson: 'Exporter JSON',
+        importJson: 'Importer JSON',
+        hostingGuideTitle: 'Lancer Gratuitement (iPad, Mobile ou PC)',
+        hostStep1: 'Ajoutez vos livres puis cliquez sur "Télécharger index.html Prêt à Lancer".',
+        hostStep2: 'Placez le fichier index.html dans un nouveau dossier.',
+        hostStep3: 'Déposez ce dossier sur Netlify Drop (app.netlify.com/drop), GitHub Pages ou Cloudflare Pages.',
+        hostStep4: 'Votre librairie est en ligne immédiatement avec un lien HTTPS gratuit !',
+        shelfCountZero: '0 livre actuellement sur les rayons',
+        shelfCountShowing: (s, tot) => `Affichage de ${s} sur ${tot} livres`,
+        statusStep1: '1/3 : Analyse du lien Amazon & ASIN...',
+        statusStep2: '2/3 : Lecture de la page Amazon & Google Books...',
+        statusStep3: '3/3 : Extraction IA du prix, résumé et catégorie...',
+        statusDone: 'Remplissage terminé ! Vérifiez et publiez.',
+        statusPartial: "Amazon a limité l'accès direct — collez le texte de la page ci-dessous pour l'extraction IA.",
+        statusInvalidUrl: 'Veuillez coller un lien Amazon valide.',
+        statusPasteEmpty: 'Veuillez coller le texte de la page Amazon.',
+        toastSaved: 'Livre publié',
+        toastUpdated: 'Livre mis à jour',
+        toastDeleted: 'Livre supprimé',
+        toastReset: 'Librairie réinitialisée à 0',
+        toastExported: 'Catalogue JSON exporté',
+        toastLaunchDownloaded: 'index.html prêt à lancer téléchargé !',
+        toastBrandSaved: 'Paramètres de marque enregistrés',
+        toastLogoUpdated: 'Logo personnalisé enregistré',
+        toastLogoReset: 'Logo vectoriel restauré',
+        toastCoverReady: 'Couverture compressée et prête',
+        toastCatAdded: 'Catégorie ajoutée',
+        toastCopied: 'Lien du livre copié',
+      },
+      hi: {
+        searchPlaceholder: 'शीर्षक, लेखक या श्रेणी से खोजें...',
+        visitorView: 'आगंतुक दृश्य',
+        visitorViewTitle: 'आगंतुक के रूप में बुकस्टोर देखें',
+        manageLibrary: 'लाइब्रेरी प्रबंधित करें',
+        heroBadge: 'आधिकारिक डायरेक्ट-टू-अमेज़न बुकस्टोर',
+        heroTitle: 'विचारों को पंख देने वाली किताबें, सीधे अमेज़न द्वारा उपलब्ध',
+        heroSubtitle: 'पेपर विंग्स लाइब्रेरी में आपका स्वागत है — एक शांत, आंखों के लिए आरामदायक पठन स्थान जहाँ आधिकारिक किंडल और पेपरबैक पुस्तकें सीधे अमेज़न पर उपलब्ध हैं।',
+        booksPublished: 'प्रकाशित पुस्तकें',
+        activeShelves: 'सक्रिय श्रेणियाँ',
+        heroAmazonNote: 'अमेज़न पर सीधी खरीदारी',
+        libraryShelves: 'लाइब्रेरी शेल्फ',
+        viewGrid: 'ग्रिड',
+        viewShelves: 'श्रेणी शेल्फ',
+        sortBy: 'क्रमबद्ध करें',
+        sortNewest: 'नवीनतम',
+        sortTitle: 'शीर्षक: A–Z',
+        sortPriceLow: 'कीमत: कम से अधिक',
+        sortPriceHigh: 'कीमत: अधिक से कम',
+        allBooks: 'सभी',
+        emptyTitle: 'अभी शेल्फ पर 0 किताबें हैं',
+        emptyDescOwner: 'पेपर विंग्स लाइब्रेरी अपनी पहली अमेज़न पुस्तक के लिए तैयार है। विवरण अपने आप भरने के लिए अमेज़न लिंक पेस्ट करें।',
+        emptyDescVisitor: 'नई किताबें जल्द ही आ रही हैं। कृपया शीघ्र ही पुनः पधारें।',
+        addFirstBook: 'अपनी पहली किताब जोड़ें',
+        noMatchTitle: 'कोई मेल खाने वाली किताब नहीं मिली',
+        noMatchDesc: 'कृपया खोज शब्द बदलें या सभी श्रेणियाँ देखें।',
+        clearFilters: 'फ़िल्टर साफ़ करें',
+        footerNote: 'पेपर विंग्स लाइब्रेरी — सभी पुस्तकें सीधे अमेज़न के माध्यम से उपलब्ध हैं।',
+        exitVisitorMode: 'आगंतुक मोड • बाहर निकलें',
+        buyOnAmazon: 'अमेज़न से खरीदें',
+        detailsBtn: 'विवरण',
+        shareBook: 'साझा करें',
+        paperback: 'पेपरबैक',
+        kindle: 'किंडल ई-बुक',
+        availableOnAmazon: 'अमेज़न पर उपलब्ध',
+        selectEdition: 'अमेज़न संस्करण चुनें',
+        viewOnAmazon: 'अमेज़न पर देखें',
+        byAuthor: 'लेखक',
+        adminTitlePrefix: 'लाइब्रेरी प्रबंधन',
+        adminSub: 'किताबें जोड़ें, श्रेणियाँ व्यवस्थित करें और लॉन्च के लिए तैयार वेबसाइट डाउनलोड करें।',
+        tabAddBook: 'किताब जोड़ें / संपादित करें',
+        tabCatalog: 'सूची और श्रेणियाँ',
+        tabBrand: 'ब्रांड सेटिंग्स',
+        tabLaunch: 'लॉन्च और बैकअप',
+        autoFillTitle: 'अमेज़न लिंक से ऑटो-फ़िल',
+        autoFillTag: 'AI निष्कर्षण',
+        autoFillDesc: 'शीर्षक, लेखक, कीमत, कवर, विवरण और श्रेणी अपने आप भरने के लिए अमेज़न लिंक पेस्ट करें।',
+        fetchDetailsBtn: 'विवरण प्राप्त करें',
+        fetchingBtn: 'प्राप्त हो रहा है...',
+        quickPasteToggle: 'या अमेज़न पेज से कॉपी किया गया टेक्स्ट पेस्ट करें',
+        quickPastePlaceholder: 'अमेज़न उत्पाद पृष्ठ का टेक्स्ट यहाँ पेस्ट करें...',
+        extractWithAI: 'AI से निकालें',
+        addNewBook: 'नई किताब जोड़ें',
+        editBookTitle: 'किताब संपादित करें',
+        cancelEdit: 'रद्द करें',
+        labelTitle: 'किताब का शीर्षक *',
+        labelAuthor: 'लेखक का नाम *',
+        labelCategory: 'श्रेणी / वर्गीकरण *',
+        quickAddCatPlaceholder: 'नई श्रेणी का नाम लिखें...',
+        addCategoryBtn: '+ श्रेणी जोड़ें',
+        addBtn: 'जोड़ें',
+        labelAge: 'आयु वर्ग',
+        labelPages: 'पृष्ठ संख्या',
+        labelBookLang: 'पुस्तक की भाषा',
+        labelCover: 'पुस्तक कवर छवि',
+        removeImage: 'हटाएँ',
+        uploadCoverBtn: 'डिवाइस से कवर अपलोड करें',
+        coverUrlPlaceholder: 'या कवर छवि URL पेस्ट करें (https://...)',
+        amazonLinksHeading: 'अमेज़न लिंक और कीमतें',
+        labelPaperbackUrl: 'पेपरबैक / मुख्य अमेज़न URL',
+        labelPaperbackPrice: 'पेपरबैक कीमत',
+        labelKindleUrl: 'किंडल ई-बुक URL (वैकल्पिक)',
+        labelKindlePrice: 'किंडल कीमत',
+        linkErrorMsg: 'कृपया कम से कम एक अमेज़न URL प्रदान करें।',
+        labelDescription: 'पुस्तक विवरण',
+        publishBookBtn: 'लाइब्रेरी में प्रकाशित करें',
+        updateBookBtn: 'अपडेट करें',
+        booksInLibrary: 'आपकी लाइब्रेरी में किताबें',
+        noBooksAdmin: 'अभी 0 किताबें जोड़ी गई हैं',
+        noBooksAdminSub: 'अपनी पहली किताब जोड़ने के लिए अमेज़न ऑटो-फ़िल या फ़ॉर्म का उपयोग करें।',
+        amazonLinked: 'अमेज़न से जुड़ा',
+        editBtn: 'संपादित करें',
+        deleteBtn: 'हटाएँ',
+        confirmBtn: 'पुष्टि करें',
+        manageCategoriesTitle: 'कस्टम श्रेणियाँ',
+        manageCategoriesDesc: '7 श्रेणियाँ पहले से 6 भाषाओं में उपलब्ध हैं। नीचे अपनी कस्टम श्रेणियाँ जोड़ें।',
+        noCustomCats: 'अभी कोई कस्टम श्रेणी नहीं है।',
+        resetZoneTitle: 'सूची रीसेट करें',
+        resetCatalog: '0 किताबों पर रीसेट करें',
+        resetCatalogConfirm: 'पुष्टि के लिए फिर से क्लिक करें (0)',
+        brandSettingsTitle: 'ब्रांड और स्टोर सेटिंग्स',
+        labelStoreName: 'स्टोर का नाम',
+        labelStoreSub: 'उपशीर्षक',
+        labelLogo: 'ब्रांड लोगो (PNG/JPG)',
+        brandSettingsDesc: 'पेपर विंग्स वेक्टर लोगो डिफ़ॉल्ट रूप से सक्रिय है। आप अपना PNG/JPG लोगो अपलोड कर सकते हैं।',
+        uploadLogoBtn: 'कस्टम लोगो अपलोड करें',
+        useVectorLogo: 'वेक्टर लोगो पुनर्स्थापित करें',
+        socialLinksHeading: 'लेखक और सोशल लिंक (फ़ुटर में)',
+        saveBrandBtn: 'सेटिंग्स सहेजें',
+        launchCardTitle: 'लॉन्च के लिए तैयार index.html डाउनलोड करें',
+        launchCardDesc: 'आपकी सभी किताबें, श्रेणियाँ और लोगो एक ही index.html फ़ाइल में पैक करता है जो डिफ़ॉल्ट रूप से आगंतुक मोड में खुलती है।',
+        downloadLaunchBtn: 'लॉन्च-रेडी index.html डाउनलोड करें',
+        backupTitle: 'कैटलॉग बैकअप (JSON)',
+        exportJson: 'JSON निर्यात करें',
+        importJson: 'JSON आयात करें',
+        hostingGuideTitle: 'मुफ़्त में वेबसाइट लॉन्च करें (iPad, फ़ोन या PC)',
+        hostStep1: 'अपनी किताबें जोड़ें और ऊपर "लॉन्च-रेडी index.html डाउनलोड करें" पर क्लिक करें।',
+        hostStep2: 'डाउनलोड की गई index.html फ़ाइल को एक नए फ़ोल्डर में रखें।',
+        hostStep3: 'Netlify Drop (app.netlify.com/drop), GitHub Pages या Cloudflare Pages पर फ़ोल्डर अपलोड करें।',
+        hostStep4: 'आपका बुकस्टोर मुफ़्त HTTPS लिंक के साथ तुरंत लाइव हो जाएगा!',
+        shelfCountZero: 'शेल्फ पर अभी 0 किताबें हैं',
+        shelfCountShowing: (s, tot) => `${tot} में से ${s} किताबें दिखाई जा रही हैं`,
+        statusStep1: '1/3: अमेज़न लिंक और ASIN की जाँच...',
+        statusStep2: '2/3: अमेज़न पेज और Google Books पढ़ा जा रहा है...',
+        statusStep3: '3/3: AI द्वारा कीमत, विवरण और श्रेणी निकाली जा रही है...',
+        statusDone: 'ऑटो-फ़िल पूरा हुआ! विवरण जाँचें और प्रकाशित करें।',
+        statusPartial: 'अमेज़न ने लाइव एक्सेस सीमित किया — पूर्ण AI निष्कर्षण के लिए नीचे पेज टेक्स्ट पेस्ट करें।',
+        statusInvalidUrl: 'कृपया पहले एक मान्य अमेज़न लिंक पेस्ट करें।',
+        statusPasteEmpty: 'कृपया पहले अमेज़न पेज का टेक्स्ट पेस्ट करें।',
+        toastSaved: 'किताब प्रकाशित हुई',
+        toastUpdated: 'किताब अपडेट हुई',
+        toastDeleted: 'किताब हटाई गई',
+        toastReset: 'लाइब्रेरी 0 किताबों पर रीसेट की गई',
+        toastExported: 'JSON बैकअप निर्यात किया गया',
+        toastLaunchDownloaded: 'लॉन्च-रेडी index.html डाउनलोड हो गया!',
+        toastBrandSaved: 'ब्रांड सेटिंग्स सहेजी गईं',
+        toastLogoUpdated: 'कस्टम लोगो सहेजा गया',
+        toastLogoReset: 'वेक्टर लोगो पुनर्स्थापित किया गया',
+        toastCoverReady: 'कवर छवि तैयार है',
+        toastCatAdded: 'नई श्रेणी जोड़ी गई',
+        toastCopied: 'किताब का लिंक कॉपी किया गया',
+      },
+      de: {
+        searchPlaceholder: 'Nach Titel, Autor oder Kategorie suchen...',
+        visitorView: 'Besucheransicht',
+        visitorViewTitle: 'Buchhandlung als Besucher anzeigen',
+        manageLibrary: 'Bibliothek verwalten',
+        heroBadge: 'Offizieller Direct-to-Amazon Buchladen',
+        heroTitle: 'Geschichten, die Flügel verleihen – Direkt über Amazon',
+        heroSubtitle: 'Willkommen bei Paper Wings Library – ein ruhiger, augenschonender Leseraum mit offiziellen Kindle- und Taschenbuch-Ausgaben direkt auf Amazon.',
+        booksPublished: 'Veröffentlichte Bücher',
+        activeShelves: 'Aktive Kategorien',
+        heroAmazonNote: 'Direktkauf bei Amazon',
+        libraryShelves: 'Bücherregale',
+        viewGrid: 'Raster',
+        viewShelves: 'Kategorie-Regale',
+        sortBy: 'Sortieren',
+        sortNewest: 'Neueste zuerst',
+        sortTitle: 'Titel: A–Z',
+        sortPriceLow: 'Preis aufsteigend',
+        sortPriceHigh: 'Preis absteigend',
+        allBooks: 'Alle',
+        emptyTitle: 'Noch 0 Bücher in den Regalen',
+        emptyDescOwner: 'Paper Wings Library ist bereit für Ihre erste Amazon-Veröffentlichung. Fügen Sie einen Amazon-Link ein, um alles automatisch auszufüllen.',
+        emptyDescVisitor: 'Neue Veröffentlichungen erscheinen bald. Schauen Sie bald wieder vorbei!',
+        addFirstBook: 'Erstes Buch hinzufügen',
+        noMatchTitle: 'Keine passenden Bücher gefunden',
+        noMatchDesc: 'Passen Sie Ihre Suche an oder wählen Sie alle Kategorien.',
+        clearFilters: 'Filter zurücksetzen',
+        footerNote: 'Paper Wings Library — Alle Bücher werden direkt über Amazon geliefert.',
+        exitVisitorMode: 'Besuchermodus • Beenden',
+        buyOnAmazon: 'Bei Amazon kaufen',
+        detailsBtn: 'Details',
+        shareBook: 'Teilen',
+        paperback: 'Taschenbuch',
+        kindle: 'Kindle eBook',
+        availableOnAmazon: 'Bei Amazon erhältlich',
+        selectEdition: 'Amazon-Ausgabe wählen',
+        viewOnAmazon: 'Auf Amazon ansehen',
+        byAuthor: 'von',
+        adminTitlePrefix: 'Bibliothek verwalten',
+        adminSub: 'Bücher hinzufügen, Kategorien verwalten und Ihre startbereite Website herunterladen.',
+        tabAddBook: 'Buch hinzufügen',
+        tabCatalog: 'Katalog & Kategorien',
+        tabBrand: 'Marke',
+        tabLaunch: 'Starten & Backup',
+        autoFillTitle: 'Auto-Fill per Amazon-Link',
+        autoFillTag: 'KI-Extraktion',
+        autoFillDesc: 'Fügen Sie einen Amazon-Buchlink ein, um Titel, Autor, Preise, Cover, Beschreibung und Kategorie automatisch zu laden.',
+        fetchDetailsBtn: 'Von Amazon laden',
+        fetchingBtn: 'Wird geladen...',
+        quickPasteToggle: 'Oder kopierten Text der Amazon-Seite einfügen',
+        quickPastePlaceholder: 'Text von der Amazon-Produktseite hier einfügen...',
+        extractWithAI: 'Mit KI extrahieren',
+        addNewBook: 'Neues Buch hinzufügen',
+        editBookTitle: 'Buch bearbeiten',
+        cancelEdit: 'Abbrechen',
+        labelTitle: 'Buchtitel *',
+        labelAuthor: 'Autor *',
+        labelCategory: 'Kategorie *',
+        quickAddCatPlaceholder: 'Neue Kategorie? Namen eingeben...',
+        addCategoryBtn: '+ Hinzufügen',
+        addBtn: 'Hinzufügen',
+        labelAge: 'Zielgruppe / Alter',
+        labelPages: 'Seitenanzahl',
+        labelBookLang: 'Buchsprache',
+        labelCover: 'Buchcover',
+        removeImage: 'Entfernen',
+        uploadCoverBtn: 'Cover vom Gerät hochladen',
+        coverUrlPlaceholder: 'Oder Cover-Bild-URL einfügen (https://...)',
+        amazonLinksHeading: 'Amazon-Links & Preise',
+        labelPaperbackUrl: 'Taschenbuch / Haupt-Amazon-URL',
+        labelPaperbackPrice: 'Taschenbuch-Preis',
+        labelKindleUrl: 'Kindle eBook URL (Optional)',
+        labelKindlePrice: 'Kindle-Preis',
+        linkErrorMsg: 'Bitte geben Sie mindestens eine Amazon-URL an.',
+        labelDescription: 'Buchbeschreibung',
+        publishBookBtn: 'Buch veröffentlichen',
+        updateBookBtn: 'Änderungen speichern',
+        booksInLibrary: 'Bücher in Ihrer Bibliothek',
+        noBooksAdmin: 'Noch 0 Bücher hinzugefügt',
+        noBooksAdminSub: 'Nutzen Sie Amazon Auto-Fill oder das Formular.',
+        amazonLinked: 'Mit Amazon verknüpft',
+        editBtn: 'Bearbeiten',
+        deleteBtn: 'Löschen',
+        confirmBtn: 'Bestätigen',
+        manageCategoriesTitle: 'Eigene Kategorien',
+        manageCategoriesDesc: '7 Kategorien sind in allen 6 Sprachen integriert. Fügen Sie unten eigene Kategorien hinzu.',
+        noCustomCats: 'Noch keine eigenen Kategorien.',
+        resetZoneTitle: 'Katalog zurücksetzen',
+        resetCatalog: 'Auf 0 Bücher zurücksetzen',
+        resetCatalogConfirm: 'Erneut klicken zum Bestätigen (0)',
+        brandSettingsTitle: 'Marken-Einstellungen',
+        labelStoreName: 'Shop-Name',
+        labelStoreSub: 'Untertitel',
+        labelLogo: 'Logo (PNG/JPG)',
+        brandSettingsDesc: 'Das Paper Wings Vektor-Emblem ist standardmäßig aktiv. Laden Sie optional Ihr eigenes PNG/JPG-Logo hoch.',
+        uploadLogoBtn: 'Eigenes Logo hochladen',
+        useVectorLogo: 'Vektor-Emblem wiederherstellen',
+        socialLinksHeading: 'Autor- & Social-Links (Fußzeile)',
+        saveBrandBtn: 'Speichern',
+        launchCardTitle: 'Startbereite index.html herunterladen',
+        launchCardDesc: 'Speichert alle Bücher, Kategorien, Markeneinstellungen und das Logo direkt in einer einzigen index.html-Datei im öffentlichen Besuchermodus (mit diskretem Schloss-Symbol in der Fußzeile).',
+        downloadLaunchBtn: 'Startbereite index.html herunterladen',
+        backupTitle: 'Katalog-Backup (JSON)',
+        exportJson: 'JSON exportieren',
+        importJson: 'JSON importieren',
+        hostingGuideTitle: 'Kostenlos online stellen (iPad, Handy oder PC)',
+        hostStep1: 'Fügen Sie Ihre Bücher hinzu und klicken Sie oben auf „Startbereite index.html herunterladen“.',
+        hostStep2: 'Legen Sie die Datei index.html in einen neuen Ordner.',
+        hostStep3: 'Ziehen Sie den Ordner auf Netlify Drop (app.netlify.com/drop), GitHub Pages oder Cloudflare Pages.',
+        hostStep4: 'Ihre Buchhandlung ist sofort mit einem kostenlosen HTTPS-Link online!',
+        shelfCountZero: 'Derzeit 0 Bücher in den Regalen',
+        shelfCountShowing: (s, tot) => `${s} von ${tot} Büchern angezeigt`,
+        statusStep1: '1/3: Amazon-URL & ASIN werden analysiert...',
+        statusStep2: '2/3: Amazon-Seite & Google Books werden gelesen...',
+        statusStep3: '3/3: KI extrahiert Preis, Beschreibung & Kategorie...',
+        statusDone: 'Auto-Fill abgeschlossen! Prüfen und veröffentlichen.',
+        statusPartial: 'Amazon begrenzt Direktzugriff — fügen Sie den Seitentext unten für die KI-Extraktion ein.',
+        statusInvalidUrl: 'Bitte zuerst eine gültige Amazon-URL einfügen.',
+        statusPasteEmpty: 'Bitte zuerst Text von der Amazon-Seite einfügen.',
+        toastSaved: 'Buch veröffentlicht',
+        toastUpdated: 'Buch aktualisiert',
+        toastDeleted: 'Buch gelöscht',
+        toastReset: 'Bibliothek auf 0 zurückgesetzt',
+        toastExported: 'JSON-Katalog exportiert',
+        toastLaunchDownloaded: 'Startbereite index.html heruntergeladen!',
+        toastBrandSaved: 'Markeneinstellungen gespeichert',
+        toastLogoUpdated: 'Eigenes Logo gespeichert',
+        toastLogoReset: 'Vektor-Emblem wiederhergestellt',
+        toastCoverReady: 'Cover komprimiert & bereit',
+        toastCatAdded: 'Kategorie hinzugefügt',
+        toastCopied: 'Buchlink kopiert',
+      },
+    };
+
+    // ==================== STATE ====================
+    let books = [];
+    let customCategories = [];
+    let brandSettings = {
+      name: 'PAPER WINGS',
+      subtitle: 'LIBRARY',
+      amazon: '',
+      instagram: '',
+      pinterest: '',
+      youtube: '',
+    };
+    let currentLang = 'ar';
+    let currentTheme = 'light';
+    let customLogoData = '';
+    let activeCategory = '__ALL__';
+    let viewMode = 'grid'; // 'grid' | 'shelves'
+    let searchQuery = '';
+    let sortBy = 'newest';
+    let isVisitorView = false;
+    let activeAdminTab = 'add';
+    let activeDetailBookId = null;
+    let activeDetailFormat = 'paperback';
+    let pendingDeleteId = null;
+    let pendingResetConfirm = false;
+    let toastTimer = null;
+
+    function t(key) {
+      return I18N[currentLang]?.[key] || I18N.en[key] || key;
+    }
+
+    // ==================== VECTOR SVG LOGO ====================
+    function getPaperWingsSVG(className = 'w-full h-full') {
+      return `
+        <svg class="${className}" viewBox="0 0 220 175" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Paper Wings Library Emblem">
+          <path d="M52 106L34 146C33 148.5 34.8 151 37.5 151H95C101 151 104 156 110 156C116 156 119 151 125 151H182.5C185.2 151 187 148.5 186 146L168 106" stroke="#1B3252" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M57 104L45 141C68 135 90 137 110 147C130 137 152 135 175 141L163 104" stroke="#1B3252" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M50 132C70 124 91 126 110 139C129 126 150 124 170 132" stroke="#1B3252" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M110 142V76" stroke="#1B3252" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M110 76C102 67 93 64 84 64" stroke="#1B3252" stroke-width="3" stroke-linecap="round"/>
+          <path d="M110 76C118 67 127 64 136 64" stroke="#1B3252" stroke-width="3" stroke-linecap="round"/>
+          <path d="M108 138C96 104 82 86 78 60C75 44 58 34 45 20C32 34 38 56 58 70C74 82 94 106 108 138Z" fill="#1B3252"/>
+          <path d="M62 46C42 35 28 24 22 10C18 28 28 45 48 56C56 60 64 64 70 68C68 58 66 51 62 46Z" fill="#1B3252"/>
+          <path d="M107 139C92 108 72 88 52 72C34 58 20 45 14 31C14 48 25 63 44 75C65 89 88 109 107 139Z" fill="#E59A2E"/>
+          <path d="M106 140C89 114 68 96 47 84C30 74 19 64 15 52C17 67 28 79 46 89C67 101 88 117 106 140Z" fill="#D9732B"/>
+          <path d="M104 141C87 120 67 105 46 96C32 90 24 83 21 73C24 85 34 95 49 102C69 111 88 123 104 141Z" fill="#1B3252"/>
+          <path d="M102 142C86 125 68 113 49 107C38 103 31 98 28 91C31 101 40 109 53 114C71 120 88 129 102 142Z" fill="#E59A2E"/>
+          <path d="M98 143C84 130 69 121 53 118C44 116 39 113 37 108C40 116 48 122 59 125C74 128 87 134 98 143Z" fill="#1B3252"/>
+          <path d="M95 144C82 135 69 129 55 128C49 128 46 126 44 123C48 129 55 133 65 134C77 135 87 138 95 144Z" fill="#D9732B"/>
+          <path d="M112 138C124 104 138 86 142 60C145 44 162 34 175 20C188 34 182 56 162 70C146 82 126 106 112 138Z" fill="#1B3252"/>
+          <path d="M158 46C178 35 192 24 198 10C202 28 192 45 172 56C164 60 156 64 150 68C152 58 154 51 158 46Z" fill="#1B3252"/>
+          <path d="M113 139C128 108 148 88 168 72C186 58 200 45 206 31C206 48 195 63 176 75C155 89 132 109 113 139Z" fill="#E59A2E"/>
+          <path d="M114 140C131 114 152 96 173 84C190 74 201 64 205 52C203 67 192 79 174 89C153 101 132 117 114 140Z" fill="#D9732B"/>
+          <path d="M116 141C133 120 153 105 174 96C188 90 196 83 199 73C196 85 186 95 171 102C151 111 132 123 116 141Z" fill="#1B3252"/>
+          <path d="M118 142C134 125 152 113 171 107C182 103 189 98 192 91C189 101 180 109 167 114C149 120 132 129 118 142Z" fill="#E59A2E"/>
+          <path d="M122 143C136 130 151 121 167 118C176 116 181 113 183 108C180 116 172 122 161 125C146 128 133 134 122 143Z" fill="#1B3252"/>
+          <path d="M125 144C138 135 151 129 165 128C171 128 174 126 176 123C172 129 165 133 155 134C143 135 133 138 125 144Z" fill="#D9732B"/>
+        </svg>
+      `;
+    }
+
+    // ==================== CATEGORY HELPERS ====================
+    function getAllCategories() {
+      const customObjs = customCategories.map((name) => ({
+        key: 'custom:' + name,
+        icon: '🏷️',
+        badgeClass: 'bg-amberWing/15 text-accent',
+        isCustom: true,
+        customName: name,
+      }));
+      return [...BUILTIN_CATEGORIES, ...customObjs];
+    }
+
+    function getCategoryInfo(catKey) {
+      const found = getAllCategories().find((c) => c.key === catKey);
+      if (found) {
+        return {
+          key: found.key,
+          icon: found.icon,
+          badgeClass: found.badgeClass,
+          label: found.isCustom ? found.customName : found.names[currentLang] || found.names.en,
+        };
+      }
+      // Fallback for legacy plain-text category names
+      return {
+        key: catKey || 'literature',
+        icon: '📚',
+        badgeClass: 'bg-amberWing/15 text-accent',
+        label: catKey || BUILTIN_CATEGORIES[6].names[currentLang],
+      };
+    }
+
+    function populateCategorySelects() {
+      const all = getAllCategories();
+      const formSel = document.getElementById('formCategory');
+      const currentFormVal = formSel.value;
+      formSel.innerHTML = all
+        .map((c) => {
+          const info = getCategoryInfo(c.key);
+          return `<option value="${escapeHTML(c.key)}">${info.icon} ${escapeHTML(info.label)}</option>`;
+        })
+        .join('');
+      if (currentFormVal && all.some((c) => c.key === currentFormVal)) {
+        formSel.value = currentFormVal;
+      }
+
+      const adminFilter = document.getElementById('adminCatFilter');
+      const currentFilterVal = adminFilter.value || '__ALL__';
+      adminFilter.innerHTML =
+        `<option value="__ALL__">${t('allBooks')}</option>` +
+        all
+          .map((c) => {
+            const info = getCategoryInfo(c.key);
+            return `<option value="${escapeHTML(c.key)}">${info.icon} ${escapeHTML(info.label)}</option>`;
+          })
+          .join('');
+      adminFilter.value = currentFilterVal;
+    }
+
+    function renderCustomCategoriesList() {
+      const el = document.getElementById('customCategoriesList');
+      if (customCategories.length === 0) {
+        el.innerHTML = `<p class="text-xs text-muted">${t('noCustomCats')}</p>`;
+        return;
+      }
+      el.innerHTML = customCategories
+        .map(
+          (name) => `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl surface-section border border-theme text-xs">
+            <span class="font-semibold text-heading">🏷️ ${escapeHTML(name)}</span>
+            <button type="button" onclick="removeCustomCategory('${name.replace(/'/g, "\\'")}')" class="text-rose-500 hover:underline font-semibold">${t('deleteBtn')}</button>
+          </div>`
+        )
+        .join('');
+    }
+
+    function addCustomCategory(rawName, selectInForm = false) {
+      const name = rawName.trim();
+      if (!name) return;
+      if (!customCategories.includes(name)) {
+        customCategories.push(name);
+        localStorage.setItem(CUSTOM_CATS_KEY, JSON.stringify(customCategories));
+      }
+      populateCategorySelects();
+      renderCustomCategoriesList();
+      renderCatalog();
+      if (selectInForm) {
+        document.getElementById('formCategory').value = 'custom:' + name;
+      }
+      showToast(t('toastCatAdded'));
+    }
+
+    function quickAddCustomCategory() {
+      const input = document.getElementById('quickCustomCatInput');
+      if (!input.value.trim()) return;
+      addCustomCategory(input.value, true);
+      input.value = '';
+    }
+
+    function addCustomCategoryFromTab() {
+      const input = document.getElementById('newCustomCatInput');
+      if (!input.value.trim()) return;
+      addCustomCategory(input.value, false);
+      input.value = '';
+    }
+
+    function removeCustomCategory(name) {
+      customCategories = customCategories.filter((c) => c !== name);
+      localStorage.setItem(CUSTOM_CATS_KEY, JSON.stringify(customCategories));
+      populateCategorySelects();
+      renderCustomCategoriesList();
+      renderCatalog();
+    }
+
+    // ==================== PERSISTENCE & EMBEDDED LAUNCH DATA ====================
+    function loadState() {
+      const embedded = window.__PWL_EMBEDDED_DATA__;
+
+      // Load books (with backward compatibility for legacy key)
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+        if (raw) {
+          books = JSON.parse(raw);
+        } else if (embedded && Array.isArray(embedded.books)) {
+          books = embedded.books;
+        } else {
+          books = [];
+        }
+        if (!Array.isArray(books)) books = [];
+      } catch {
+        books = [];
+      }
+
+      // Load custom categories
+      try {
+        const rawCats = localStorage.getItem(CUSTOM_CATS_KEY);
+        if (rawCats) customCategories = JSON.parse(rawCats);
+        else if (embedded && Array.isArray(embedded.customCategories)) customCategories = embedded.customCategories;
+      } catch {
+        customCategories = [];
+      }
+
+      // Load brand settings
+      try {
+        const rawBrand = localStorage.getItem(BRAND_KEY);
+        if (rawBrand) brandSettings = { ...brandSettings, ...JSON.parse(rawBrand) };
+        else if (embedded && embedded.brandSettings) brandSettings = { ...brandSettings, ...embedded.brandSettings };
+      } catch {}
+
+      // Load logo
+      customLogoData = localStorage.getItem(LOGO_KEY) || (embedded && embedded.customLogoData) || '';
+
+      // Language (default to 'ar' or saved)
+      const savedLang = localStorage.getItem(LANG_KEY);
+      currentLang = LANGUAGES.some((l) => l.code === savedLang) ? savedLang : 'ar';
+
+      // Theme
+      currentTheme = localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+
+      // Default visitor mode if launched from exported HTML
+      if (embedded && embedded.defaultVisitorMode) {
+        isVisitorView = true;
+      }
+    }
+
+    function saveBooks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+        return true;
+      } catch {
+        showToast('Storage full — try a smaller cover image or URL.');
+        return false;
+      }
+    }
+
+    // ==================== BRAND RENDERING ====================
+    function renderBrandUI() {
+      const logoHTML = customLogoData
+        ? `<img src="${escapeHTML(customLogoData)}" alt="Logo" class="w-full h-full object-contain rounded-lg" />`
+        : getPaperWingsSVG();
+
+      ['headerLogoContainer', 'heroLogoContainer', 'emptyLogoContainer', 'footerLogoContainer'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = logoHTML;
+      });
+
+      document.getElementById('headerBrandName').textContent = brandSettings.name || 'PAPER WINGS';
+      document.getElementById('headerBrandSub').textContent = brandSettings.subtitle || 'LIBRARY';
+      document.getElementById('heroBrandTitle').textContent = brandSettings.name || 'PAPER WINGS';
+      document.getElementById('heroBrandSub').textContent = brandSettings.subtitle || 'LIBRARY';
+
+      document.getElementById('brandNameInput').value = brandSettings.name || '';
+      document.getElementById('brandSubInput').value = brandSettings.subtitle || '';
+      document.getElementById('socialAmazon').value = brandSettings.amazon || '';
+      document.getElementById('socialInstagram').value = brandSettings.instagram || '';
+      document.getElementById('socialPinterest').value = brandSettings.pinterest || '';
+      document.getElementById('socialYoutube').value = brandSettings.youtube || '';
+
+      const resetBtn = document.getElementById('resetLogoBtn');
+      if (resetBtn) resetBtn.classList.toggle('hidden', !customLogoData);
+
+      // Footer Social Links
+      const socials = [
+        { label: 'Amazon', url: brandSettings.amazon },
+        { label: 'Instagram', url: brandSettings.instagram },
+        { label: 'Pinterest', url: brandSettings.pinterest },
+        { label: 'YouTube', url: brandSettings.youtube },
+      ].filter((s) => s.url);
+
+      document.getElementById('footerSocialLinks').innerHTML = socials
+        .map(
+          (s) =>
+            `<a href="${escapeHTML(normalizeUrl(s.url))}" target="_blank" rel="noopener noreferrer" class="text-body hover:text-accent transition-colors">${s.label}</a>`
+        )
+        .join('');
+    }
+
+    // ==================== 6-LANGUAGE DROPDOWN & APPLY ====================
+    function renderLangDropdown() {
+      const menu = document.getElementById('langDropdownMenu');
+      menu.innerHTML = LANGUAGES.map((l) => {
+        const active = l.code === currentLang;
+        return `
+          <button
+            type="button"
+            onclick="selectLanguage('${l.code}')"
+            class="w-full px-4 py-2 text-start text-xs sm:text-sm font-semibold flex items-center justify-between transition-colors ${
+              active ? 'surface-accent-soft text-accent' : 'text-heading hover:surface-section'
+            }"
+          >
+            <span>${l.label}</span>
+            ${active ? '<span class="w-2 h-2 rounded-full bg-burntOrange"></span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleLangDropdown(e) {
+      e.stopPropagation();
+      const menu = document.getElementById('langDropdownMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    function selectLanguage(code) {
+      currentLang = code;
+      localStorage.setItem(LANG_KEY, code);
+      document.getElementById('langDropdownMenu').classList.add('hidden');
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      const langObj = LANGUAGES.find((l) => l.code === currentLang) || LANGUAGES[0];
+      document.documentElement.lang = langObj.code;
+      document.documentElement.dir = langObj.dir;
+      document.getElementById('currentLangLabel').textContent = langObj.label;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        const val = I18N[currentLang]?.[key];
+        if (val && typeof val === 'string') el.textContent = val;
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (I18N[currentLang]?.[key]) el.placeholder = I18N[currentLang][key];
+      });
+
+      document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-title');
+        if (I18N[currentLang]?.[key]) el.title = I18N[currentLang][key];
+      });
+
+      renderLangDropdown();
+      populateCategorySelects();
+      renderCustomCategoriesList();
+      renderCatalog();
+      renderAdminList();
+      updateResetButtonUI();
+      if (activeDetailBookId) {
+        const book = books.find((b) => b.id === activeDetailBookId);
+        if (book) renderDetailModal(book);
+      }
+    }
+
+    // ==================== THEME ====================
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      document.getElementById('themeIconSun').classList.toggle('hidden', currentTheme === 'light');
+      document.getElementById('themeIconMoon').classList.toggle('hidden', currentTheme === 'dark');
+    }
+
+    function toggleTheme() {
+      currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+      localStorage.setItem(THEME_KEY, currentTheme);
+      applyTheme();
+    }
+
+    // ==================== HELPERS ====================
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizeUrl(url) {
+      const trimmed = String(url || '').trim();
+      if (!trimmed) return '';
+      return /^https?:\/\//i.test(trimmed) ? trimmed : 'https://' + trimmed;
+    }
+
+    function parsePriceNumber(priceStr) {
+      if (!priceStr) return null;
+      const num = parseFloat(String(priceStr).replace(/[^0-9.]/g, ''));
+      return Number.isFinite(num) ? num : null;
+    }
+
+    function getLowestPrice(book) {
+      const prices = [parsePriceNumber(book.paperbackPrice), parsePriceNumber(book.kindlePrice)].filter((p) => p !== null);
+      return prices.length ? Math.min(...prices) : Infinity;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function copyToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(t('toastCopied'));
+      } catch {}
+      document.body.removeChild(ta);
+    }
+
+    // ==================== AMAZON AUTO-FILL ENGINE (GEMINI AI) ====================
+    function parseAmazonUrlMeta(rawUrl) {
+      const url = normalizeUrl(rawUrl);
+      const asinMatch = url.match(/(?:\/dp\/|\/gp\/product\/|\/product\/|\/ASIN\/)([A-Z0-9]{10})/i);
+      const asin = asinMatch ? asinMatch[1].toUpperCase() : '';
+
+      let currency = '$';
+      if (/amazon\.sa/i.test(url)) currency = 'SAR ';
+      else if (/amazon\.ae/i.test(url)) currency = 'AED ';
+      else if (/amazon\.co\.uk/i.test(url)) currency = '£';
+      else if (/amazon\.(de|fr|es|it)/i.test(url)) currency = '€';
+      else if (/amazon\.in/i.test(url)) currency = '₹';
+      else if (/amazon\.cn|amazon\.co\.jp/i.test(url)) currency = '¥';
+
+      const isKindleHint = /kindle|ebook|digital-text/i.test(url);
+      let slugTitle = '';
+      const slugMatch = url.match(/amazon\.[^/]+\/([^/]+)\/(?:dp|gp)\//i);
+      if (slugMatch && slugMatch[1] && !/^(dp|gp|product)$/i.test(slugMatch[1])) {
+        slugTitle = decodeURIComponent(slugMatch[1]).replace(/[-_]+/g, ' ').trim();
+      }
+      return { url, asin, currency, isKindleHint, slugTitle };
+    }
+
+    async function fetchWithBackoff(url, options, maxRetries = 3) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        const response = await fetch(url, options);
+        if (response.ok || (response.status !== 429 && response.status < 500)) return response;
+        if (attempt < maxRetries) {
+          await new Promise((r) => setTimeout(r, delay));
+          delay *= 2;
+        }
+      }
+      throw new Error('API request failed');
+    }
+
+    async function extractBookWithGemini(rawText, urlMeta) {
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${GEMINI_API_KEY}`;
+      const validKeys = BUILTIN_CATEGORIES.map((c) => c.key).join(', ');
+      const prompt = `Extract structured book metadata from this Amazon product text.
+Remove Amazon UI clutter. Keep title and description in the book's original language (2-4 clean sentences).
+Include currency symbol (${urlMeta.currency || '$'}) with prices if found.
+For categoryKey, choose the single best match from: [${validKeys}].
+
+URL Info: ${JSON.stringify(urlMeta)}
+Raw Content:
+${rawText.slice(0, 14000)}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: {
+              title: { type: 'STRING' },
+              author: { type: 'STRING' },
+              description: { type: 'STRING' },
+              paperbackPrice: { type: 'STRING' },
+              kindlePrice: { type: 'STRING' },
+              categoryKey: { type: 'STRING' },
+              age: { type: 'STRING' },
+              pages: { type: 'STRING' },
+              bookLang: { type: 'STRING' },
+              coverUrl: { type: 'STRING' },
+            },
+          },
+        },
+      };
+
+      const res = await fetchWithBackoff(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      const jsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      return jsonText ? JSON.parse(jsonText) : null;
+    }
+
+    function setAutoFillStatus(msg, show = true) {
+      const el = document.getElementById('autoFillStatus');
+      if (!show) {
+        el.classList.add('hidden');
+        return;
+      }
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function setFetchLoading(loading) {
+      document.getElementById('fetchAmazonBtn').disabled = loading;
+      document.getElementById('fetchSpinner').classList.toggle('hidden', !loading);
+      document.getElementById('fetchBtnText').textContent = loading ? t('fetchingBtn') : t('fetchDetailsBtn');
+    }
+
+    function applyExtractedBookData(data, urlMeta) {
+      if (data.title) document.getElementById('formTitle').value = data.title;
+      if (data.author) document.getElementById('formAuthor').value = data.author;
+      if (data.description) document.getElementById('formDescription').value = data.description;
+      if (data.age) document.getElementById('formAge').value = data.age;
+      if (data.pages) document.getElementById('formPages').value = data.pages;
+      if (data.bookLang) document.getElementById('formBookLang').value = data.bookLang;
+      if (data.paperbackPrice) document.getElementById('formPaperbackPrice').value = data.paperbackPrice;
+      if (data.kindlePrice) document.getElementById('formKindlePrice').value = data.kindlePrice;
+
+      if (urlMeta?.url) {
+        if (urlMeta.isKindleHint) document.getElementById('formKindleUrl').value = urlMeta.url;
+        else document.getElementById('formPaperbackUrl').value = urlMeta.url;
+      }
+
+      if (data.coverUrl && /^https?:\/\//i.test(data.coverUrl)) {
+        document.getElementById('formCoverData').value = '';
+        document.getElementById('formCoverUrl').value = data.coverUrl;
+        updateCoverPreview();
+      }
+
+      if (data.categoryKey && BUILTIN_CATEGORIES.some((c) => c.key === data.categoryKey)) {
+        document.getElementById('formCategory').value = data.categoryKey;
+      }
+    }
+
+    async function runAmazonAutoFill() {
+      const rawUrl = document.getElementById('amazonAutoFillInput').value.trim();
+      if (!rawUrl || !/amazon\.|a\.co|amzn\./i.test(rawUrl)) {
+        setAutoFillStatus(t('statusInvalidUrl'), true);
+        return;
+      }
+
+      setFetchLoading(true);
+      setAutoFillStatus(t('statusStep1'), true);
+      const urlMeta = parseAmazonUrlMeta(rawUrl);
+
+      if (urlMeta.isKindleHint) document.getElementById('formKindleUrl').value = urlMeta.url;
+      else document.getElementById('formPaperbackUrl').value = urlMeta.url;
+      if (urlMeta.slugTitle && !document.getElementById('formTitle').value) {
+        document.getElementById('formTitle').value = urlMeta.slugTitle;
+      }
+
+      setAutoFillStatus(t('statusStep2'), true);
+      const jinaPromise = fetch(`https://r.jina.ai/${encodeURIComponent(urlMeta.url)}`, {
+        headers: { Accept: 'text/plain' },
+      })
+        .then((r) => (r.ok ? r.text() : ''))
+        .catch(() => '');
+
+      const gbQuery = urlMeta.asin ? `isbn:${urlMeta.asin}` : urlMeta.slugTitle ? encodeURIComponent(urlMeta.slugTitle) : '';
+      const gbPromise = gbQuery
+        ? fetch(`https://www.googleapis.com/books/v1/volumes?q=${gbQuery}&maxResults=1`)
+            .then((r) => (r.ok ? r.json() : null))
+            .then((d) => d?.items?.[0]?.volumeInfo || null)
+            .catch(() => null)
+        : Promise.resolve(null);
+
+      const [jinaText, gbBook] = await Promise.all([jinaPromise, gbPromise]);
+      const base = {
+        title: gbBook?.title || urlMeta.slugTitle || '',
+        author: gbBook?.authors ? gbBook.authors.join(', ') : '',
+        description: gbBook?.description || '',
+        pages: gbBook?.pageCount ? String(gbBook.pageCount) : '',
+        coverUrl: gbBook?.imageLinks?.thumbnail ? gbBook.imageLinks.thumbnail.replace(/^http:/i, 'https:').replace('&edge=curl', '') : '',
+      };
+
+      const hasJina = jinaText.length > 400 && !/Robot Check|Enter the characters you see below/i.test(jinaText);
+      let aiResult = null;
+      if (hasJina || gbBook) {
+        setAutoFillStatus(t('statusStep3'), true);
+        try {
+          aiResult = await extractBookWithGemini(hasJina ? jinaText : JSON.stringify(base), urlMeta);
+        } catch {}
+      }
+
+      applyExtractedBookData(
+        {
+          title: aiResult?.title || base.title,
+          author: aiResult?.author || base.author,
+          description: aiResult?.description || base.description,
+          paperbackPrice: aiResult?.paperbackPrice || '',
+          kindlePrice: aiResult?.kindlePrice || '',
+          categoryKey: aiResult?.categoryKey || '',
+          age: aiResult?.age || '',
+          pages: aiResult?.pages || base.pages,
+          bookLang: aiResult?.bookLang || '',
+          coverUrl: aiResult?.coverUrl || base.coverUrl,
+        },
+        urlMeta
+      );
+
+      setFetchLoading(false);
+      if (hasJina && aiResult) {
+        setAutoFillStatus(t('statusDone'), true);
+      } else {
+        setAutoFillStatus(t('statusPartial'), true);
+        document.getElementById('quickPastePanel').classList.remove('hidden');
+      }
+    }
+
+    function toggleQuickPaste() {
+      document.getElementById('quickPastePanel').classList.toggle('hidden');
+    }
+
+    async function runQuickPasteExtraction() {
+      const rawText = document.getElementById('quickPasteTextarea').value.trim();
+      if (!rawText) {
+        setAutoFillStatus(t('statusPasteEmpty'), true);
+        return;
+      }
+      const btn = document.getElementById('extractPasteBtn');
+      btn.disabled = true;
+      setAutoFillStatus(t('statusStep3'), true);
+      try {
+        const urlMeta = parseAmazonUrlMeta(document.getElementById('amazonAutoFillInput').value.trim());
+        const aiResult = await extractBookWithGemini(rawText, urlMeta);
+        if (aiResult) {
+          applyExtractedBookData(aiResult, urlMeta);
+          setAutoFillStatus(t('statusDone'), true);
+        }
+      } catch {}
+      btn.disabled = false;
+    }
+
+    // ==================== COVER & CARD RENDERING ====================
+    function renderTypographicFallback(title, author) {
+      return `
+        <div class="w-full h-full bg-gradient-to-br from-[#1B3252] via-[#223E66] to-[#0E1929] text-[#FAF7F2] p-4 flex flex-col justify-between relative select-none">
+          <div class="absolute inset-0 book-spine-overlay pointer-events-none"></div>
+          <div class="relative z-10 text-[9px] uppercase tracking-widest text-[#E59A2E] font-semibold truncate">${escapeHTML(brandSettings.name)}</div>
+          <div class="relative z-10 my-auto text-center px-1">
+            <div class="w-7 h-0.5 bg-[#D9732B] mx-auto mb-2.5 rounded-full"></div>
+            <div class="font-display text-sm sm:text-base font-bold leading-snug line-clamp-4">${escapeHTML(title || 'Untitled')}</div>
+          </div>
+          <div class="relative z-10 pt-2 border-t border-white/15 text-center text-[10px] text-slate-300 truncate">${escapeHTML(author || '')}</div>
+        </div>
+      `;
+    }
+
+    function renderBookCoverHTML(book) {
+      if (book.coverImage) {
+        return `
+          <div class="relative w-full book-cover-frame rounded-r-xl rounded-l-sm overflow-hidden surface-section">
+            <img src="${escapeHTML(book.coverImage)}" alt="${escapeHTML(book.title)}" class="w-full h-full object-cover"
+              onerror="this.parentElement.innerHTML = decodeURIComponent('${encodeURIComponent(renderTypographicFallback(book.title, book.author))}')" />
+            <div class="absolute inset-0 book-spine-overlay pointer-events-none"></div>
+          </div>
+        `;
+      }
+      return `<div class="relative w-full book-cover-frame rounded-r-xl rounded-l-sm overflow-hidden">${renderTypographicFallback(book.title, book.author)}</div>`;
+    }
+
+    function renderBookCardHTML(book) {
+      const catInfo = getCategoryInfo(book.category);
+      const amazonUrl = book.paperbackUrl || book.kindleUrl || '#';
+      let priceHTML = '';
+      if (book.kindlePrice && book.paperbackPrice) {
+        priceHTML = `
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+            <span><span class="text-muted">${t('kindle')}</span> <strong class="text-heading">${escapeHTML(book.kindlePrice)}</strong></span>
+            <span class="text-muted">&bull;</span>
+            <span><span class="text-muted">${t('paperback')}</span> <strong class="text-heading">${escapeHTML(book.paperbackPrice)}</strong></span>
+          </div>`;
+      } else if (book.paperbackPrice) {
+        priceHTML = `<div class="text-xs"><span class="text-muted">${t('paperback')}</span> <strong class="text-heading text-sm">${escapeHTML(book.paperbackPrice)}</strong></div>`;
+      } else if (book.kindlePrice) {
+        priceHTML = `<div class="text-xs"><span class="text-muted">${t('kindle')}</span> <strong class="text-heading text-sm">${escapeHTML(book.kindlePrice)}</strong></div>`;
+      } else {
+        priceHTML = `<div class="text-xs text-muted">${t('availableOnAmazon')}</div>`;
+      }
+
+      return `
+        <article class="group surface-card rounded-3xl border border-theme p-4 sm:p-5 flex flex-col transition-all hover:-translate-y-0.5">
+          <div onclick="openDetailModal('${book.id}')" class="surface-section rounded-2xl p-5 mb-4 cursor-pointer flex items-center justify-center">
+            <div class="w-36 sm:w-40 transition-transform duration-300 group-hover:-translate-y-1">
+              ${renderBookCoverHTML(book)}
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <button
+              type="button"
+              onclick="setCategory('${catInfo.key.replace(/'/g, "\\'")}')"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold truncate hover:opacity-80 transition-opacity ${catInfo.badgeClass}"
+            >
+              <span>${catInfo.icon}</span>
+              <span class="truncate">${escapeHTML(catInfo.label)}</span>
+            </button>
+            ${book.age ? `<span class="text-[11px] font-medium text-muted shrink-0">${escapeHTML(book.age)}</span>` : ''}
+          </div>
+
+          <h3 onclick="openDetailModal('${book.id}')" class="font-display text-xl font-bold text-heading leading-snug cursor-pointer hover:text-accent transition-colors line-clamp-2">
+            ${escapeHTML(book.title)}
+          </h3>
+          <p class="text-xs text-muted mt-1 mb-3">${t('byAuthor')} ${escapeHTML(book.author)}</p>
+
+          <div class="mt-auto pt-3 border-t border-theme mb-4">${priceHTML}</div>
+
+          <div class="flex items-center gap-2">
+            <a href="${escapeHTML(amazonUrl)}" target="_blank" rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl btn-primary font-semibold text-xs shadow-sm">
+              <span>${t('buyOnAmazon')}</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+            <button type="button" onclick="openDetailModal('${book.id}')"
+              class="py-2.5 px-3 rounded-xl surface-section border border-theme text-heading font-semibold text-xs hover:border-burntOrange transition-colors">
+              ${t('detailsBtn')}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // ==================== COUNTERS, CATEGORY PILLS & VIEWS ====================
+    function updateAllCounters() {
+      const count = books.length;
+      const activeCatCount = new Set(books.map((b) => b.category).filter(Boolean)).size;
+      document.getElementById('headerCountBadge').textContent = count;
+      document.getElementById('heroBookCount').textContent = count;
+      document.getElementById('heroCategoryCount').textContent = activeCatCount;
+      document.getElementById('adminHeaderTitle').textContent = `${t('adminTitlePrefix')} (${count})`;
+      document.getElementById('adminListCount').textContent = count;
+    }
+
+    function updateViewModeButtons() {
+      const gridBtn = document.getElementById('viewGridBtn');
+      const shelvesBtn = document.getElementById('viewShelvesBtn');
+      gridBtn.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+        viewMode === 'grid' ? 'bg-navy text-white shadow-sm' : 'text-body hover:text-heading'
+      }`;
+      shelvesBtn.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+        viewMode === 'shelves' ? 'bg-navy text-white shadow-sm' : 'text-body hover:text-heading'
+      }`;
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      updateViewModeButtons();
+      renderCatalog();
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPills');
+      const allCats = getAllCategories();
+      const counts = {};
+      books.forEach((b) => {
+        counts[b.category] = (counts[b.category] || 0) + 1;
+      });
+
+      const pills = [
+        { key: '__ALL__', icon: '📚', label: t('allBooks'), count: books.length },
+        ...allCats.map((c) => {
+          const info = getCategoryInfo(c.key);
+          return { key: c.key, icon: info.icon, label: info.label, count: counts[c.key] || 0 };
+        }),
+      ];
+
+      container.innerHTML = pills
+        .map((p) => {
+          const active = p.key === activeCategory;
+          return `
+            <button
+              type="button"
+              onclick="setCategory('${p.key.replace(/'/g, "\\'")}')"
+              class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all border ${
+                active
+                  ? 'bg-navy text-white border-navy shadow-sm'
+                  : 'surface-card text-body border-theme hover:border-burntOrange hover:text-accent'
+              }"
+            >
+              <span>${p.icon}</span>
+              <span>${escapeHTML(p.label)}</span>
+              <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${active ? 'bg-white/20 text-white' : 'surface-section text-muted'}">${p.count}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function getFilteredBooks() {
+      const q = searchQuery.trim().toLowerCase();
+      let list = books.filter((b) => {
+        const matchesCat = activeCategory === '__ALL__' || b.category === activeCategory;
+        const catLabel = getCategoryInfo(b.category).label.toLowerCase();
+        const matchesQuery =
+          !q ||
+          (b.title && b.title.toLowerCase().includes(q)) ||
+          (b.author && b.author.toLowerCase().includes(q)) ||
+          catLabel.includes(q) ||
+          (b.description && b.description.toLowerCase().includes(q));
+        return matchesCat && matchesQuery;
+      });
+
+      if (sortBy === 'title-asc') list.sort((a, b) => a.title.localeCompare(b.title));
+      else if (sortBy === 'price-asc') list.sort((a, b) => getLowestPrice(a) - getLowestPrice(b));
+      else if (sortBy === 'price-desc') {
+        list.sort((a, b) => {
+          const pa = getLowestPrice(a);
+          const pb = getLowestPrice(b);
+          return (pb === Infinity ? -1 : pb) - (pa === Infinity ? -1 : pa);
+        });
+      } else {
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+      return list;
+    }
+
+    function renderCatalog() {
+      updateAllCounters();
+      updateViewModeButtons();
+      renderCategoryPills();
+
+      const container = document.getElementById('catalogContainer');
+      const emptyShelf = document.getElementById('emptyShelfState');
+      const noMatch = document.getElementById('noSearchMatchState');
+      const countText = document.getElementById('catalogCountText');
+
+      if (books.length === 0) {
+        container.innerHTML = '';
+        emptyShelf.classList.remove('hidden');
+        noMatch.classList.add('hidden');
+        countText.textContent = t('shelfCountZero');
+        return;
+      }
+
+      emptyShelf.classList.add('hidden');
+      const filtered = getFilteredBooks();
+      countText.textContent = I18N[currentLang].shelfCountShowing(filtered.length, books.length);
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        noMatch.classList.remove('hidden');
+        return;
+      }
+
+      noMatch.classList.add('hidden');
+
+      if (viewMode === 'shelves') {
+        // Group books by category
+        const grouped = {};
+        filtered.forEach((b) => {
+          const key = b.category || 'literature';
+          if (!grouped[key]) grouped[key] = [];
+          grouped[key].push(b);
+        });
+
+        container.innerHTML = Object.keys(grouped)
+          .map((catKey) => {
+            const info = getCategoryInfo(catKey);
+            const items = grouped[catKey];
+            return `
+              <section class="mb-10">
+                <div class="flex items-center justify-between gap-3 pb-3 mb-5 border-b border-theme">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-xl">${info.icon}</span>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-heading">${escapeHTML(info.label)}</h3>
+                    <span class="px-2.5 py-0.5 rounded-full surface-section border border-theme text-xs font-bold text-muted">${items.length}</span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                  ${items.map(renderBookCardHTML).join('')}
+                </div>
+              </section>
+            `;
+          })
+          .join('');
+      } else {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            ${filtered.map(renderBookCardHTML).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      activeCategory = '__ALL__';
+      searchQuery = '';
+      sortBy = 'newest';
+      document.getElementById('desktopSearchInput').value = '';
+      document.getElementById('mobileSearchInput').value = '';
+      document.getElementById('sortSelect').value = 'newest';
+      renderCatalog();
+    }
+
+    // ==================== VISITOR VIEW ====================
+    function toggleVisitorView(enable) {
+      isVisitorView = enable;
+      document.getElementById('ownerHeaderControls').classList.toggle('hidden', enable);
+      document.getElementById('emptyShelfOwnerAction').classList.toggle('hidden', enable);
+      document.getElementById('emptyDescOwner').classList.toggle('hidden', enable);
+      document.getElementById('emptyDescVisitor').classList.toggle('hidden', !enable);
+      document.getElementById('footerOwnerLink').classList.toggle('hidden', enable);
+      document.getElementById('footerUnlockBtn').classList.toggle('hidden', !enable);
+      // Only show floating exit pill if user manually previewed (not embedded public launch)
+      const isEmbeddedPublic = Boolean(window.__PWL_EMBEDDED_DATA__ && window.__PWL_EMBEDDED_DATA__.defaultVisitorMode);
+      document.getElementById('visitorPreviewBar').classList.toggle('hidden', !enable || isEmbeddedPublic);
+      if (enable) closeAdminModal();
+    }
+
+    // ==================== BOOK DETAIL MODAL ====================
+    function openDetailModal(bookId) {
+      const book = books.find((b) => b.id === bookId);
+      if (!book) return;
+      activeDetailBookId = bookId;
+      activeDetailFormat = book.paperbackUrl ? 'paperback' : 'kindle';
+      renderDetailModal(book);
+      document.getElementById('detailModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      activeDetailBookId = null;
+    }
+
+    function selectDetailFormat(fmt) {
+      activeDetailFormat = fmt;
+      const book = books.find((b) => b.id === activeDetailBookId);
+      if (book) renderDetailModal(book);
+    }
+
+    function renderDetailModal(book) {
+      const catInfo = getCategoryInfo(book.category);
+      const hasPaperback = Boolean(book.paperbackUrl);
+      const hasKindle = Boolean(book.kindleUrl);
+      const hasBoth = hasPaperback && hasKindle;
+      const activeUrl = activeDetailFormat === 'kindle' && hasKindle ? book.kindleUrl : book.paperbackUrl || book.kindleUrl;
+      const activePrice = activeDetailFormat === 'kindle' && hasKindle ? book.kindlePrice : book.paperbackPrice;
+      const activeFormatLabel = activeDetailFormat === 'kindle' && hasKindle ? t('kindle') : t('paperback');
+
+      document.getElementById('detailModalContent').innerHTML = `
+        <div class="md:col-span-5 surface-section p-6 sm:p-8 flex items-center justify-center border-b md:border-b-0 md:border-e border-theme">
+          <div class="w-44 sm:w-52">${renderBookCoverHTML(book)}</div>
+        </div>
+        <div class="md:col-span-7 p-6 sm:p-8 space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${catInfo.badgeClass}">${catInfo.icon} ${escapeHTML(catInfo.label)}</span>
+              ${book.age ? `<span class="px-2.5 py-1 rounded-full surface-section border border-theme text-body text-xs font-medium">${escapeHTML(book.age)}</span>` : ''}
+              ${book.pages ? `<span class="px-2.5 py-1 rounded-full surface-section border border-theme text-body text-xs font-medium">${escapeHTML(book.pages)}</span>` : ''}
+              ${book.bookLang ? `<span class="px-2.5 py-1 rounded-full surface-section border border-theme text-body text-xs font-medium">${escapeHTML(book.bookLang)}</span>` : ''}
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-heading leading-tight">${escapeHTML(book.title)}</h2>
+            <p class="text-sm text-muted mt-1">${t('byAuthor')} <span class="font-semibold text-heading">${escapeHTML(book.author)}</span></p>
+          </div>
+
+          <p class="text-sm text-body leading-relaxed whitespace-pre-line">${escapeHTML(book.description || t('availableOnAmazon'))}</p>
+
+          ${
+            hasBoth
+              ? `<div>
+                  <span class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">${t('selectEdition')}</span>
+                  <div class="grid grid-cols-2 gap-3">
+                    <button type="button" onclick="selectDetailFormat('paperback')" class="p-3.5 rounded-2xl border-2 text-start transition-all ${
+                      activeDetailFormat === 'paperback' ? 'border-burntOrange surface-accent-soft' : 'border-theme surface-elevated'
+                    }">
+                      <span class="block text-xs font-bold text-heading">${t('paperback')}</span>
+                      <span class="block text-sm font-bold text-accent mt-1">${escapeHTML(book.paperbackPrice || t('viewOnAmazon'))}</span>
+                    </button>
+                    <button type="button" onclick="selectDetailFormat('kindle')" class="p-3.5 rounded-2xl border-2 text-start transition-all ${
+                      activeDetailFormat === 'kindle' ? 'border-burntOrange surface-accent-soft' : 'border-theme surface-elevated'
+                    }">
+                      <span class="block text-xs font-bold text-heading">${t('kindle')}</span>
+                      <span class="block text-sm font-bold text-accent mt-1">${escapeHTML(book.kindlePrice || t('viewOnAmazon'))}</span>
+                    </button>
+                  </div>
+                </div>`
+              : `<div class="p-3.5 rounded-2xl surface-section border border-theme flex items-center justify-between">
+                  <span class="text-xs font-semibold text-body">${activeFormatLabel}</span>
+                  <span class="text-base font-bold text-heading">${escapeHTML(activePrice || t('availableOnAmazon'))}</span>
+                </div>`
+          }
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <a href="${escapeHTML(activeUrl)}" target="_blank" rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl btn-primary font-bold text-sm shadow-sm">
+              ${t('buyOnAmazon')} ${activePrice ? '• ' + escapeHTML(activePrice) : ''} &#8599;
+            </a>
+            <button type="button" onclick="copyToClipboard('${escapeHTML(book.title)} — ${escapeHTML(activeUrl)}')"
+              class="px-4 py-3.5 rounded-xl surface-section border border-theme text-heading text-xs font-semibold hover:border-burntOrange transition-colors">
+              ${t('shareBook')}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== ADMIN MODAL & 4 TABS ====================
+    function switchAdminTab(tabName) {
+      activeAdminTab = tabName;
+      ['add', 'catalog', 'brand', 'launch'].forEach((name) => {
+        document.getElementById('tabPanel-' + name).classList.toggle('hidden', name !== tabName);
+        const btn = document.getElementById('tabBtn-' + name);
+        if (name === tabName) {
+          btn.classList.add('border-burntOrange', 'text-accent');
+          btn.classList.remove('border-transparent', 'text-muted');
+        } else {
+          btn.classList.remove('border-burntOrange', 'text-accent');
+          btn.classList.add('border-transparent', 'text-muted');
+        }
+      });
+    }
+
+    function openAdminModal(tab = 'add') {
+      pendingDeleteId = null;
+      pendingResetConfirm = false;
+      updateResetButtonUI();
+      populateCategorySelects();
+      renderCustomCategoriesList();
+      updateCoverPreview();
+      renderAdminList();
+      switchAdminTab(tab);
+      document.getElementById('adminModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      resetAdminForm();
+    }
+
+    function compressImageFile(file, maxWidth = 600, mime = 'image/jpeg', quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Read error'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image'));
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL(mime, quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function updateCoverPreview() {
+      const src = document.getElementById('formCoverData').value.trim() || document.getElementById('formCoverUrl').value.trim();
+      const box = document.getElementById('coverPreviewBox');
+      const clearBtn = document.getElementById('clearCoverBtn');
+      if (src) {
+        clearBtn.classList.remove('hidden');
+        box.innerHTML = `<img src="${escapeHTML(src)}" alt="Preview" class="w-full h-full object-cover" />`;
+      } else {
+        clearBtn.classList.add('hidden');
+        box.innerHTML = `<div class="w-full h-full bg-navy text-white flex items-center justify-center text-[9px] text-center p-1 font-display">Auto</div>`;
+      }
+    }
+
+    function clearCoverPreview() {
+      document.getElementById('formCoverData').value = '';
+      document.getElementById('formCoverUrl').value = '';
+      document.getElementById('formCoverFile').value = '';
+      updateCoverPreview();
+    }
+
+    function renderAdminList() {
+      updateAllCounters();
+      const container = document.getElementById('adminBookList');
+      const filterCat = document.getElementById('adminCatFilter')?.value || '__ALL__';
+      const list = filterCat === '__ALL__' ? books : books.filter((b) => b.category === filterCat);
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="surface-card p-7 rounded-2xl border border-theme text-center">
+            <p class="font-display text-lg font-bold text-heading">${t('noBooksAdmin')}</p>
+            <p class="text-xs text-muted mt-1">${t('noBooksAdminSub')}</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list
+        .map((book) => {
+          const isPending = pendingDeleteId === book.id;
+          const catInfo = getCategoryInfo(book.category);
+          return `
+            <div class="surface-card p-3.5 rounded-2xl border border-theme flex items-center gap-3">
+              <div class="w-11 shrink-0 rounded-md overflow-hidden border border-theme" style="aspect-ratio: 2/3;">
+                ${book.coverImage ? `<img src="${escapeHTML(book.coverImage)}" alt="" class="w-full h-full object-cover" />` : `<div class="w-full h-full bg-navy text-white flex items-center justify-center text-[8px] font-display">PW</div>`}
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="font-display font-bold text-base text-heading truncate">${escapeHTML(book.title)}</h4>
+                <div class="flex items-center gap-2 text-[11px] text-muted">
+                  <span class="truncate">${catInfo.icon} ${escapeHTML(catInfo.label)}</span>
+                  <span>&bull;</span>
+                  <span class="text-emerald-600 font-semibold">${t('amazonLinked')}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="editBook('${book.id}')" class="px-2.5 py-1.5 rounded-lg surface-section text-heading text-xs font-semibold hover:border-burntOrange border border-theme">${t('editBtn')}</button>
+                ${
+                  isPending
+                    ? `<button type="button" onclick="confirmDeleteBook('${book.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold">${t('confirmBtn')}</button>`
+                    : `<button type="button" onclick="requestDeleteBook('${book.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 text-rose-600 text-xs font-semibold">${t('deleteBtn')}</button>`
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function editBook(bookId) {
+      const book = books.find((b) => b.id === bookId);
+      if (!book) return;
+      switchAdminTab('add');
+
+      document.getElementById('editBookId').value = book.id;
+      document.getElementById('formTitle').value = book.title || '';
+      document.getElementById('formAuthor').value = book.author || '';
+      document.getElementById('formCategory').value = book.category || 'children_stories';
+      document.getElementById('formAge').value = book.age || '';
+      document.getElementById('formPages').value = book.pages || '';
+      document.getElementById('formBookLang').value = book.bookLang || '';
+      document.getElementById('formPaperbackUrl').value = book.paperbackUrl || '';
+      document.getElementById('formPaperbackPrice').value = book.paperbackPrice || '';
+      document.getElementById('formKindleUrl').value = book.kindleUrl || '';
+      document.getElementById('formKindlePrice').value = book.kindlePrice || '';
+      document.getElementById('formDescription').value = book.description || '';
+
+      if (book.coverImage && book.coverImage.startsWith('data:')) {
+        document.getElementById('formCoverData').value = book.coverImage;
+        document.getElementById('formCoverUrl').value = '';
+      } else {
+        document.getElementById('formCoverData').value = '';
+        document.getElementById('formCoverUrl').value = book.coverImage || '';
+      }
+      updateCoverPreview();
+
+      document.getElementById('adminFormTitle').textContent = t('editBookTitle');
+      document.getElementById('adminSubmitBtn').textContent = t('updateBookBtn');
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+    }
+
+    function resetAdminForm() {
+      document.getElementById('adminBookForm').reset();
+      document.getElementById('editBookId').value = '';
+      document.getElementById('formCoverData').value = '';
+      document.getElementById('formLinkError').classList.add('hidden');
+      document.getElementById('adminFormTitle').textContent = t('addNewBook');
+      document.getElementById('adminSubmitBtn').textContent = t('publishBookBtn');
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+      setAutoFillStatus('', false);
+      updateCoverPreview();
+    }
+
+    function requestDeleteBook(id) {
+      pendingDeleteId = id;
+      renderAdminList();
+    }
+
+    function confirmDeleteBook(id) {
+      books = books.filter((b) => b.id !== id);
+      pendingDeleteId = null;
+      saveBooks();
+      renderAdminList();
+      renderCatalog();
+      showToast(t('toastDeleted'));
+    }
+
+    function resetCustomLogo() {
+      customLogoData = '';
+      localStorage.removeItem(LOGO_KEY);
+      renderBrandUI();
+      showToast(t('toastLogoReset'));
+    }
+
+    function updateResetButtonUI() {
+      const btn = document.getElementById('resetCatalogBtn');
+      if (btn) btn.textContent = pendingResetConfirm ? t('resetCatalogConfirm') : t('resetCatalog');
+    }
+
+    function handleResetCatalogClick() {
+      if (!pendingResetConfirm) {
+        pendingResetConfirm = true;
+        updateResetButtonUI();
+        return;
+      }
+      books = [];
+      pendingResetConfirm = false;
+      saveBooks();
+      updateResetButtonUI();
+      resetAdminForm();
+      renderAdminList();
+      renderCatalog();
+      showToast(t('toastReset'));
+    }
+
+    // ==================== LAUNCH-READY HTML BUILDER & JSON BACKUP ====================
+    function downloadLaunchReadyHTML() {
+      const embeddedPayload = {
+        books,
+        customCategories,
+        brandSettings,
+        customLogoData,
+        defaultVisitorMode: true,
+      };
+      const safeJson = JSON.stringify(embeddedPayload).replace(/<\/script>/gi, '<\\/script>');
+      const fullDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const replaced = fullDoc.replace(
+        /<script id="pwl-embedded-data">[\s\S]*?<\/script>/,
+        `<script id="pwl-embedded-data">\n    window.__PWL_EMBEDDED_DATA__ = ${safeJson};\n  <\/script>`
+      );
+
+      const blob = new Blob([replaced], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(t('toastLaunchDownloaded'));
+    }
+
+    function exportCatalogJSON() {
+      const blob = new Blob([JSON.stringify({ books, customCategories, brandSettings }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'paper-wings-library-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(t('toastExported'));
+    }
+
+    // ==================== INITIALIZATION ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyTheme();
+      renderBrandUI();
+      applyLanguage();
+      if (isVisitorView) toggleVisitorView(true);
+
+      // Close language dropdown on outside click
+      document.addEventListener('click', (e) => {
+        const wrapper = document.getElementById('langDropdownWrapper');
+        if (wrapper && !wrapper.contains(e.target)) {
+          document.getElementById('langDropdownMenu').classList.add('hidden');
+        }
+      });
+
+      // Live Search
+      const onSearch = (e) => {
+        searchQuery = e.target.value;
+        document.getElementById('desktopSearchInput').value = searchQuery;
+        document.getElementById('mobileSearchInput').value = searchQuery;
+        renderCatalog();
+      };
+      document.getElementById('desktopSearchInput').addEventListener('input', onSearch);
+      document.getElementById('mobileSearchInput').addEventListener('input', onSearch);
+
+      // Sort
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        sortBy = e.target.value;
+        renderCatalog();
+      });
+
+      // Cover Upload (Canvas compressed max 600px, JPEG 0.82)
+      document.getElementById('formCoverFile').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImageFile(file, 600, 'image/jpeg', 0.82);
+          document.getElementById('formCoverData').value = dataUrl;
+          document.getElementById('formCoverUrl').value = '';
+          updateCoverPreview();
+          showToast(t('toastCoverReady'));
+        } catch {
+          showToast('Could not process image.');
+        }
+      });
+
+      document.getElementById('formCoverUrl').addEventListener('input', () => {
+        document.getElementById('formCoverData').value = '';
+        updateCoverPreview();
+      });
+
+      // Custom Logo Upload
+      document.getElementById('customLogoInput').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const compressed = await compressImageFile(file, 360, 'image/png', 0.9);
+          customLogoData = compressed;
+          localStorage.setItem(LOGO_KEY, compressed);
+          renderBrandUI();
+          showToast(t('toastLogoUpdated'));
+        } catch {
+          showToast('Could not save logo.');
+        }
+        e.target.value = '';
+      });
+
+      // Brand Settings Form Submit
+      document.getElementById('brandSettingsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        brandSettings = {
+          name: document.getElementById('brandNameInput').value.trim() || 'PAPER WINGS',
+          subtitle: document.getElementById('brandSubInput').value.trim() || 'LIBRARY',
+          amazon: document.getElementById('socialAmazon').value.trim(),
+          instagram: document.getElementById('socialInstagram').value.trim(),
+          pinterest: document.getElementById('socialPinterest').value.trim(),
+          youtube: document.getElementById('socialYoutube').value.trim(),
+        };
+        localStorage.setItem(BRAND_KEY, JSON.stringify(brandSettings));
+        renderBrandUI();
+        showToast(t('toastBrandSaved'));
+      });
+
+      // Import JSON
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (Array.isArray(parsed)) {
+              books = parsed;
+            } else if (parsed && Array.isArray(parsed.books)) {
+              books = parsed.books;
+              if (Array.isArray(parsed.customCategories)) {
+                customCategories = parsed.customCategories;
+                localStorage.setItem(CUSTOM_CATS_KEY, JSON.stringify(customCategories));
+              }
+              if (parsed.brandSettings) {
+                brandSettings = { ...brandSettings, ...parsed.brandSettings };
+                localStorage.setItem(BRAND_KEY, JSON.stringify(brandSettings));
+                renderBrandUI();
+              }
+            }
+            saveBooks();
+            populateCategorySelects();
+            renderCustomCategoriesList();
+            renderAdminList();
+            renderCatalog();
+            showToast(`Imported ${books.length} books`);
+          } catch {
+            showToast('Invalid JSON file.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Book Form Submit
+      document.getElementById('adminBookForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pbUrl = normalizeUrl(document.getElementById('formPaperbackUrl').value);
+        const kdUrl = normalizeUrl(document.getElementById('formKindleUrl').value);
+        const errEl = document.getElementById('formLinkError');
+        if (!pbUrl && !kdUrl) {
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+
+        const editId = document.getElementById('editBookId').value;
+        const payload = {
+          id: editId || 'pwl-' + Date.now(),
+          title: document.getElementById('formTitle').value.trim(),
+          author: document.getElementById('formAuthor').value.trim(),
+          category: document.getElementById('formCategory').value || 'children_stories',
+          age: document.getElementById('formAge').value.trim(),
+          pages: document.getElementById('formPages').value.trim(),
+          bookLang: document.getElementById('formBookLang').value.trim(),
+          description: document.getElementById('formDescription').value.trim(),
+          coverImage: document.getElementById('formCoverData').value.trim() || normalizeUrl(document.getElementById('formCoverUrl').value),
+          paperbackUrl: pbUrl,
+          paperbackPrice: document.getElementById('formPaperbackPrice').value.trim(),
+          kindleUrl: kdUrl,
+          kindlePrice: document.getElementById('formKindlePrice').value.trim(),
+          createdAt: Date.now(),
+        };
+
+        if (editId) {
+          const idx = books.findIndex((b) => b.id === editId);
+          if (idx !== -1) {
+            payload.createdAt = books[idx].createdAt || Date.now();
+            books[idx] = payload;
+          }
+        } else {
+          books.unshift(payload);
+        }
+
+        if (saveBooks()) {
+          resetAdminForm();
+          renderAdminList();
+          renderCatalog();
+          showToast(editId ? t('toastUpdated') : t('toastSaved'));
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDetailModal();
+          closeAdminModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
